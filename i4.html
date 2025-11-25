@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaReach Digital | Performance Marketing Agency</title>
+    <meta name="description" content="NovaReach Digital – performance-driven digital marketing agency specializing in SEO, social media, paid ads, and conversion-focused websites.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            900: '#050816', // Deep background
+                            800: '#0b1020', // Card background
+                            700: '#151a32', // Lighter background
+                        },
+                        accent: {
+                            cyan: '#00cec9',
+                            indigo: '#6c5ce7',
+                            pink: '#fd79a8',
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050816;
+            color: #f5f7ff;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(11, 16, 32, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(11, 16, 32, 0.8), rgba(5, 8, 22, 0.9));
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(108, 92, 231, 0.3);
+            box-shadow: 0 20px 40px -5px rgba(0, 0, 0, 0.5);
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #00cec9, #6c5ce7, #fd79a8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050816;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f2937;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6c5ce7;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Form styling */
+        .input-field {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+        }
+        .input-field:focus {
+            outline: none;
+            border-color: #6c5ce7;
+            background: rgba(255,255,255,0.05);
+            box-shadow: 0 0 0 2px rgba(108, 92, 231, 0.2);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-accent-indigo selection:text-white">
+
+    <!-- Background Gradient Orbs -->
+    <div class="fixed inset-0 z-[-1] pointer-events-none overflow-hidden">
+        <div class="absolute top-0 left-0 w-[300px] h-[300px] sm:w-[500px] sm:h-[500px] bg-accent-indigo/10 rounded-full blur-[80px] sm:blur-[120px] -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="absolute bottom-0 right-0 w-[300px] h-[300px] sm:w-[500px] sm:h-[500px] bg-accent-cyan/10 rounded-full blur-[80px] sm:blur-[120px] translate-x-1/2 translate-y-1/2"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-accent-cyan to-accent-indigo flex items-center justify-center shadow-lg shadow-accent-cyan/20 flex-shrink-0">
+                        <span class="text-navy-900 font-bold text-xl">N</span>
+                    </div>
+                    <div>
+                        <h1 class="font-display font-bold text-lg tracking-tight leading-none">NovaReach</h1>
+                        <p class="text-[10px] text-gray-400 uppercase tracking-widest">Digital</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Links -->
+                <div class="hidden md:flex items-center gap-6 lg:gap-8">
+                    <a href="#services" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Services</a>
+                    <a href="#process" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Process</a>
+                    <a href="#case-studies" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Case Studies</a>
+                    <a href="#pricing" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Pricing</a>
+                    <a href="#contact" class="px-5 py-2.5 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 hover:border-accent-indigo/50 transition-all text-sm font-medium text-white backdrop-blur-sm">
+                        Get Free Audit <span class="ml-1 text-accent-cyan">→</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Toggle -->
+                <button id="navToggle" class="md:hidden text-white p-2 focus:outline-none" aria-label="Toggle Menu">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden absolute top-full left-0 w-full bg-navy-900/95 backdrop-blur-xl border-b border-white/10 p-6 flex-col gap-4 shadow-2xl">
+            <a href="#services" class="block text-lg font-medium text-gray-300 hover:text-white transition-colors">Services</a>
+            <a href="#process" class="block text-lg font-medium text-gray-300 hover:text-white transition-colors">Process</a>
+            <a href="#case-studies" class="block text-lg font-medium text-gray-300 hover:text-white transition-colors">Case Studies</a>
+            <a href="#pricing" class="block text-lg font-medium text-gray-300 hover:text-white transition-colors">Pricing</a>
+            <a href="#contact" class="block mt-4 text-center py-3 rounded-lg bg-accent-indigo text-white font-bold hover:bg-accent-indigo/90 transition-colors">Get Free Audit</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-16 sm:pt-40 sm:pb-20 lg:pt-48 lg:pb-32 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <div class="max-w-2xl mx-auto lg:mx-0 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-accent-cyan/30 bg-accent-cyan/5 text-accent-cyan text-xs font-semibold tracking-wide uppercase mb-6 reveal">
+                    <span class="w-2 h-2 rounded-full bg-accent-cyan animate-pulse"></span>
+                    Results driven marketing
+                </div>
+                
+                <h1 class="text-4xl sm:text-5xl lg:text-7xl font-display font-bold leading-tight mb-6 reveal">
+                    Turn clicks into <br>
+                    <span class="text-gradient">compounding revenue.</span>
+                </h1>
+                
+                <p class="text-base sm:text-lg text-gray-400 mb-8 sm:mb-10 leading-relaxed reveal delay-100">
+                    NovaReach is your plug-in growth team. We blend SEO, paid ads, and conversion-focused design to turn your website into a 24/7 sales engine.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start reveal delay-200">
+                    <a href="#contact" class="px-8 py-4 rounded-full bg-gradient-to-r from-accent-indigo to-accent-cyan text-white font-bold shadow-lg shadow-accent-indigo/25 hover:shadow-accent-indigo/40 hover:scale-105 transition-all duration-300 text-center">
+                        Book Strategy Call
+                    </a>
+                    <a href="#case-studies" class="px-8 py-4 rounded-full bg-white/5 border border-white/10 text-white font-semibold hover:bg-white/10 transition-all text-center">
+                        View ROI Data
+                    </a>
+                </div>
+
+                <div class="mt-12 flex flex-wrap justify-center lg:justify-start items-center gap-6 sm:gap-8 text-sm text-gray-400 reveal delay-300">
+                    <div class="text-center lg:text-left">
+                        <strong class="block text-2xl text-white font-display">3.7x</strong>
+                        <span>Avg. ROAS</span>
+                    </div>
+                    <div class="hidden sm:block w-px h-10 bg-white/10"></div>
+                    <div class="text-center lg:text-left">
+                        <strong class="block text-2xl text-white font-display">+212%</strong>
+                        <span>Organic Growth</span>
+                    </div>
+                    <div class="hidden sm:block w-px h-10 bg-white/10"></div>
+                    <div class="text-center lg:text-left">
+                        <strong class="block text-2xl text-white font-display">120+</strong>
+                        <span>Funnels Built</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Visual / Chart -->
+            <div class="relative reveal delay-200 mt-8 lg:mt-0">
+                <div class="absolute inset-0 bg-gradient-to-tr from-accent-indigo/20 to-accent-cyan/20 rounded-3xl blur-3xl"></div>
+                <div class="relative glass-card rounded-3xl p-6 sm:p-8">
+                    <div class="flex justify-between items-start mb-8">
+                        <div>
+                            <div class="text-xs font-mono text-accent-cyan mb-1">LIVE DASHBOARD</div>
+                            <h3 class="text-xl font-bold">Lead Volume (6 Mo)</h3>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-2xl font-bold text-green-400">+186%</div>
+                            <div class="text-xs text-gray-500">vs previous period</div>
+                        </div>
+                    </div>
+
+                    <!-- Chart Bars -->
+                    <div class="h-40 sm:h-48 flex items-end justify-between gap-2 sm:gap-4 mb-6">
+                        <div class="w-full bg-accent-indigo/20 rounded-t-lg relative group h-[40%]">
+                            <div class="hidden sm:block absolute -top-8 left-1/2 -translate-x-1/2 text-xs bg-white text-black px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">Jan</div>
+                        </div>
+                        <div class="w-full bg-accent-indigo/40 rounded-t-lg relative group h-[55%]"></div>
+                        <div class="w-full bg-accent-indigo/60 rounded-t-lg relative group h-[65%]"></div>
+                        <div class="w-full bg-accent-indigo/80 rounded-t-lg relative group h-[80%]"></div>
+                        <div class="w-full bg-gradient-to-t from-accent-indigo to-accent-cyan rounded-t-lg relative group h-[100%] shadow-[0_0_20px_rgba(108,92,231,0.5)]">
+                            <div class="absolute top-2 left-1/2 -translate-x-1/2 w-1 h-1 bg-white rounded-full animate-pulse"></div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3 flex-wrap">
+                        <span class="text-xs px-3 py-1 rounded-full bg-white/5 border border-white/10 text-gray-300 flex items-center gap-2">
+                            <i class="fas fa-arrow-down text-green-400"></i> 43% CPA
+                        </span>
+                        <span class="text-xs px-3 py-1 rounded-full bg-white/5 border border-white/10 text-gray-300 flex items-center gap-2">
+                            <i class="fas fa-arrow-up text-green-400"></i> 29% CR
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 sm:py-24 bg-navy-800/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16 reveal">
+                <h2 class="text-accent-cyan font-semibold tracking-wider uppercase text-sm mb-3">Capabilities</h2>
+                <h3 class="text-3xl md:text-5xl font-display font-bold mb-6">Everything you need to grow.</h3>
+                <p class="text-gray-400 text-base sm:text-lg">We build full-funnel growth systems — from your first ad impression to the moment a lead becomes a loyal customer.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Service 1 -->
+                <div class="glass-card p-6 sm:p-8 rounded-2xl reveal">
+                    <div class="w-12 h-12 rounded-lg bg-accent-indigo/20 flex items-center justify-center text-accent-indigo text-2xl mb-6">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">SEO & Content Engine</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">Increase organic visibility with technical SEO and topic clusters that attract ready-to-buy visitors.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs px-2 py-1 rounded bg-white/5 border border-white/10 text-gray-400">Technical SEO</span>
+                        <span class="text-xs px-2 py-1 rounded bg-white/5 border border-white/10 text-gray-400">Strategy</span>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="glass-card p-6 sm:p-8 rounded-2xl reveal transition-delay-100">
+                    <div class="w-12 h-12 rounded-lg bg-accent-cyan/20 flex items-center justify-center text-accent-cyan text-2xl mb-6">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">Paid Social & Search</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">Launch high-converting campaigns on Google, Meta, and LinkedIn with trackable ROI.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs px-2 py-1 rounded bg-white/5 border border-white/10 text-gray-400">Google Ads</span>
+                        <span class="text-xs px-2 py-1 rounded bg-white/5 border border-white/10 text-gray-400">LinkedIn B2B</span>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="glass-card p-6 sm:p-8 rounded-2xl reveal transition-delay-200">
+                    <div class="w-12 h-12 rounded-lg bg-accent-pink/20 flex items-center justify-center text-accent-pink text-2xl mb-6">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">Conversion Websites</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">Landing pages designed to convert. Built with performance, speed, and clarity in mind.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs px-2 py-1 rounded bg-white/5 border border-white/10 text-gray-400">CRO</span>
+                        <span class="text-xs px-2 py-1 rounded bg-white/5 border border-white/10 text-gray-400">Design</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="py-16 sm:py-24 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <div class="reveal order-2 lg:order-1">
+                <h2 class="text-accent-cyan font-semibold tracking-wider uppercase text-sm mb-3">Workflow</h2>
+                <h3 class="text-3xl md:text-4xl font-display font-bold mb-6">Strategy first. <br>Tactics second.</h3>
+                <p class="text-gray-400 mb-10">We don't sell random services. We build a simple, tailored roadmap around your reality.</p>
+
+                <div class="space-y-8">
+                    <div class="flex gap-5">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full border border-accent-indigo text-accent-indigo flex items-center justify-center font-bold text-sm mt-1">1</div>
+                        <div>
+                            <h4 class="text-lg font-bold text-white">Discover</h4>
+                            <p class="text-gray-400 text-sm mt-1">We dive into numbers to find where revenue is leaking.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-5">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full border border-gray-700 text-gray-500 flex items-center justify-center font-bold text-sm mt-1">2</div>
+                        <div>
+                            <h4 class="text-lg font-bold text-white">Design System</h4>
+                            <p class="text-gray-400 text-sm mt-1">Map acquisition channels into a cohesive system.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-5">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full border border-gray-700 text-gray-500 flex items-center justify-center font-bold text-sm mt-1">3</div>
+                        <div>
+                            <h4 class="text-lg font-bold text-white">Launch & Scale</h4>
+                            <p class="text-gray-400 text-sm mt-1">Iterate on creatives and scale budgets on what works.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Audit Form -->
+            <div class="glass-card p-6 sm:p-8 rounded-3xl border-t-4 border-t-accent-cyan reveal order-1 lg:order-2">
+                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-6 gap-2">
+                    <h4 class="text-xl font-bold">Free Growth Snapshot</h4>
+                    <span class="inline-block text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded-full border border-green-500/20 w-max">48h Turnaround</span>
+                </div>
+                <p class="text-gray-400 text-sm mb-6">Get a no-obligation breakdown of where you can win the fastest.</p>
+                
+                <form id="auditForm" class="space-y-4">
+                    <div>
+                        <input type="text" placeholder="Website URL" class="w-full rounded-lg px-4 py-3 text-white input-field placeholder-gray-500 text-sm">
+                    </div>
+                    <div>
+                        <input type="email" placeholder="Work Email" class="w-full rounded-lg px-4 py-3 text-white input-field placeholder-gray-500 text-sm">
+                    </div>
+                    <div>
+                        <select class="w-full rounded-lg px-4 py-3 text-white input-field bg-navy-900 text-sm">
+                            <option disabled selected>Main Goal</option>
+                            <option>More Leads</option>
+                            <option>More Sales</option>
+                            <option>Brand Awareness</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="w-full py-3 bg-white text-navy-900 font-bold rounded-lg hover:bg-gray-200 transition-colors text-sm">
+                        Request Audit
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies -->
+    <section id="case-studies" class="py-16 sm:py-24 bg-navy-800/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 sm:mb-16 reveal">
+                <h2 class="text-3xl md:text-5xl font-display font-bold mb-4">Real Results.</h2>
+                <p class="text-gray-400">No vanity metrics. Just pipeline and revenue.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 sm:gap-8">
+                <!-- Case 1 -->
+                <div class="group relative glass-card p-6 sm:p-8 rounded-2xl overflow-hidden reveal">
+                    <div class="absolute top-0 right-0 p-4 opacity-20 group-hover:opacity-40 transition-opacity">
+                        <i class="fas fa-chart-line text-6xl text-accent-cyan"></i>
+                    </div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-accent-indigo/20 text-accent-indigo text-xs font-bold mb-4">B2B SaaS</span>
+                    <h3 class="text-2xl font-bold mb-2">From 0 to 180 demos/mo</h3>
+                    <p class="text-gray-400 text-sm mb-6">Rebuilt website narrative and launched LinkedIn ads aligned with one killer offer.</p>
+                    <div class="border-t border-white/10 pt-4">
+                        <strong class="text-green-400 text-xl block">+226%</strong>
+                        <span class="text-xs text-gray-500">Pipeline Growth</span>
+                    </div>
+                </div>
+
+                <!-- Case 2 -->
+                <div class="group relative glass-card p-6 sm:p-8 rounded-2xl overflow-hidden reveal transition-delay-100">
+                    <div class="absolute top-0 right-0 p-4 opacity-20 group-hover:opacity-40 transition-opacity">
+                        <i class="fas fa-shopping-bag text-6xl text-accent-pink"></i>
+                    </div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-accent-pink/20 text-accent-pink text-xs font-bold mb-4">DTC Brand</span>
+                    <h3 class="text-2xl font-bold mb-2">ROAS 1.4 &rarr; 3.9</h3>
+                    <p class="text-gray-400 text-sm mb-6">Creative testing & landing page tweaks transformed a "barely breakeven" ad account.</p>
+                    <div class="border-t border-white/10 pt-4">
+                        <strong class="text-green-400 text-xl block">+178%</strong>
+                        <span class="text-xs text-gray-500">Revenue from Ads</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 sm:mb-16 reveal">
+                <h2 class="text-3xl font-display font-bold mb-4">Transparent Pricing</h2>
+                <p class="text-gray-400">Engagements that fit your stage of growth.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 items-start">
+                <!-- Card 1 -->
+                <div class="glass-card p-6 sm:p-8 rounded-2xl reveal">
+                    <h3 class="font-bold text-lg mb-2">Launch Sprint</h3>
+                    <div class="text-3xl font-bold font-display mb-1">$1.5k<span class="text-sm text-gray-500 font-sans font-normal"> / project</span></div>
+                    <p class="text-gray-500 text-xs mb-6">Best for startups needing a roadmap.</p>
+                    <ul class="space-y-3 text-sm text-gray-300 mb-8">
+                        <li class="flex gap-2"><i class="fas fa-check text-accent-cyan"></i> Growth Workshop</li>
+                        <li class="flex gap-2"><i class="fas fa-check text-accent-cyan"></i> Funnel Review</li>
+                        <li class="flex gap-2"><i class="fas fa-check text-accent-cyan"></i> 90-Day Plan</li>
+                    </ul>
+                    <a href="#contact" class="block text-center py-2 rounded-lg border border-white/20 hover:bg-white/5 transition-colors text-sm">Start Sprint</a>
+                </div>
+
+                <!-- Card 2 (Highlighted) -->
+                <div class="glass-card p-6 sm:p-8 rounded-2xl border-accent-indigo shadow-[0_0_30px_rgba(108,92,231,0.15)] relative reveal transform md:-translate-y-4">
+                    <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-accent-indigo text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">Most Popular</div>
+                    <h3 class="font-bold text-lg mb-2 text-white">Growth Partner</h3>
+                    <div class="text-3xl font-bold font-display mb-1">$3k<span class="text-sm text-gray-500 font-sans font-normal"> / month</span></div>
+                    <p class="text-gray-500 text-xs mb-6">Full stack marketing team replacement.</p>
+                    <ul class="space-y-3 text-sm text-gray-300 mb-8">
+                        <li class="flex gap-2"><i class="fas fa-check text-accent-cyan"></i> Channel Mgmt (Ads + SEO)</li>
+                        <li class="flex gap-2"><i class="fas fa-check text-accent-cyan"></i> Landing Page Experiments</li>
+                        <li class="flex gap-2"><i class="fas fa-check text-accent-cyan"></i> Monthly Strategy</li>
+                        <li class="flex gap-2"><i class="fas fa-check text-accent-cyan"></i> Slack Support</li>
+                    </ul>
+                    <a href="#contact" class="block text-center py-3 rounded-lg bg-accent-indigo text-white font-bold hover:bg-accent-indigo/90 transition-colors text-sm">Apply for Slot</a>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-card p-6 sm:p-8 rounded-2xl reveal">
+                    <h3 class="font-bold text-lg mb-2">Web & Funnel</h3>
+                    <div class="text-3xl font-bold font-display mb-1">$3.5k<span class="text-sm text-gray-500 font-sans font-normal"> / build</span></div>
+                    <p class="text-gray-500 text-xs mb-6">Conversion-led design & dev.</p>
+                    <ul class="space-y-3 text-sm text-gray-300 mb-8">
+                        <li class="flex gap-2"><i class="fas fa-check text-accent-cyan"></i> UX & Copywriting</li>
+                        <li class="flex gap-2"><i class="fas fa-check text-accent-cyan"></i> Analytics & Tracking</li>
+                        <li class="flex gap-2"><i class="fas fa-check text-accent-cyan"></i> SEO Baked In</li>
+                    </ul>
+                    <a href="#contact" class="block text-center py-2 rounded-lg border border-white/20 hover:bg-white/5 transition-colors text-sm">Scope Project</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Footer -->
+    <footer id="contact" class="bg-navy-900 pt-16 sm:pt-20 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 mb-12 sm:mb-16">
+                <div>
+                    <h2 class="text-3xl sm:text-4xl font-display font-bold mb-6">Let's talk numbers.</h2>
+                    <p class="text-gray-400 mb-8">Fill out this quick form and we'll get back within one business day. No spam, just humans replying.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 text-gray-300">
+                            <div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-accent-indigo flex-shrink-0"><i class="fas fa-envelope"></i></div>
+                            <span class="break-all">hello@novareachdigital.com</span>
+                        </div>
+                        <div class="flex items-center gap-4 text-gray-300">
+                            <div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-accent-cyan flex-shrink-0"><i class="fas fa-clock"></i></div>
+                            Response time: &lt; 24 hours
+                        </div>
+                    </div>
+                </div>
+
+                <form class="space-y-4 bg-white/5 p-6 sm:p-8 rounded-2xl border border-white/5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <input type="text" placeholder="Name" class="input-field w-full rounded-lg px-4 py-3 text-white placeholder-gray-500 text-sm">
+                        <input type="text" placeholder="Company" class="input-field w-full rounded-lg px-4 py-3 text-white placeholder-gray-500 text-sm">
+                    </div>
+                    <input type="email" placeholder="Email" class="input-field w-full rounded-lg px-4 py-3 text-white placeholder-gray-500 text-sm">
+                    <select class="input-field w-full rounded-lg px-4 py-3 text-white bg-navy-900 text-sm">
+                        <option disabled selected>Budget Range</option>
+                        <option>$1k - $3k</option>
+                        <option>$3k - $6k</option>
+                        <option>$6k+</option>
+                    </select>
+                    <textarea rows="4" placeholder="Tell us about your goals..." class="input-field w-full rounded-lg px-4 py-3 text-white placeholder-gray-500 text-sm"></textarea>
+                    <button class="w-full py-3 rounded-lg bg-gradient-to-r from-accent-indigo to-accent-cyan text-white font-bold hover:opacity-90 transition-opacity">Send Message</button>
+                </form>
+            </div>
+
+            <div class="border-t border-white/10 py-8 flex flex-col md:flex-row justiify-between items-center gap-4 text-xs text-gray-500 text-center md:text-left">
+                <p>&copy; 2025 NovaReach Digital. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-white">Privacy</a>
+                    <a href="#" class="hover:text-white">Terms</a>
+                    <a href="#" class="hover:text-white">Twitter</a>
+                    <a href="#" class="hover:text-white">LinkedIn</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Mobile Menu
+        const navToggle = document.getElementById('navToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+
+        navToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+        });
+
+        // Close menu when clicking a link
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+            });
+        });
+
+        // Scroll Reveal
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            const elementVisible = 100;
+            revealElements.forEach((reveal) => {
+                const elementTop = reveal.getBoundingClientRect().top;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveal.classList.add('active');
+                }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll(); // Init
+
+        // Smooth Scroll for Anchors
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Sticky Nav Glass Effectjj
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('bg-navy-900/90');
+            } else {
+                navbar.classList.remove('bg-navy-900/90');
+            }
+        });
+    </script>
+</body>
+</html>

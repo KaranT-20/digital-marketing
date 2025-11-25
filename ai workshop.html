@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI & ML Summit 2025 | Redefine Future</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- 1. VARIABLES & RESET --- */
+        :root {
+            --bg-color: #030014;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --primary: #a855f7; /* Purple */
+            --accent: #00f0ff;  /* Cyan */
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            --gradient-main: linear-gradient(135deg, #a855f7 0%, #00f0ff 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- 2. AMBIENT BACKGROUND (Glowing Orbs) --- */
+        .ambient-light {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: float 10s infinite alternate ease-in-out;
+        }
+
+        .orb-1 { width: 400px; height: 400px; background: #7c3aed; top: -50px; left: -100px; }
+        .orb-2 { width: 300px; height: 300px; background: #06b6d4; bottom: 10%; right: -50px; animation-delay: -5s; }
+        .orb-3 { width: 200px; height: 200px; background: #ec4899; top: 40%; left: 40%; opacity: 0.2; animation-duration: 15s; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(30px, 50px); }
+        }
+
+        /* --- 3. UTILITIES & COMPONENTS --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-glow {
+            background: var(--text-main);
+            color: black;
+            box-shadow: 0 0 15px rgba(255,255,255,0.3);
+        }
+        
+        .btn-glow:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(255,255,255,0.5);
+        }
+
+        .btn-gradient {
+            background: var(--gradient-main);
+            color: white;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .btn-gradient::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #00f0ff 0%, #a855f7 100%);
+            z-index: -1;
+            transition: opacity 0.3s ease;
+            opacity: 0;
+        }
+
+        .btn-gradient:hover::before { opacity: 1; }
+        .btn-gradient:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(168, 85, 247, 0.4); }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+        }
+
+        /* --- 4. NAVBAR --- */
+        nav {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1000px;
+            z-index: 100;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: -1px;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .logo span { color: var(--accent); }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: white; text-shadow: 0 0 10px rgba(255,255,255,0.5); }
+
+        /* --- 5. HERO SECTION --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 100px; /* Account for Nav */
+            padding-bottom: 50px;
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-size: 5rem;
+            line-height: 1;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .text-gradient {
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+        }
+
+        /* Holographic Card Effect */
+        .holo-card-container {
+            margin-top: 60px;
+            perspective: 1000px;
+        }
+
+        .holo-card {
+            width: 800px;
+            max-width: 100%;
+            height: 250px; 
+            margin: 0 auto;
+            background: linear-gradient(180deg, rgba(20,20,30,0.8) 0%, rgba(10,10,20,0.95) 100%);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            border-radius: 12px;
+            transform: rotateX(10deg) scale(0.95);
+            transition: transform 0.5s ease;
+            position: relative;
+            box-shadow: 0 30px 60px -10px rgba(0,0,0,0.8);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .holo-card:hover { transform: rotateX(0deg) scale(1); }
+
+        /* Fake animated graph */
+        .graph-line {
+            width: 90%;
+            height: 100px;
+            position: relative;
+        }
+        
+        .graph-path {
+            width: 100%;
+            height: 100%;
+            stroke: var(--accent);
+            stroke-width: 2;
+            fill: none;
+            filter: drop-shadow(0 0 5px var(--accent));
+        }
+
+        /* --- 6. FEATURES (Grid) --- */
+        .features { padding: 80px 0; }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-box {
+            padding: 40px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-10px);
+            border-color: rgba(168, 85, 247, 0.5);
+        }
+        
+        .f-icon { font-size: 2.5rem; margin-bottom: 20px; display: block; }
+        .feature-box h3 { margin-bottom: 10px; font-size: 1.3rem; }
+        .feature-box p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; }
+
+        /* --- 7. PROJECT SHOWCASE (NEW) --- */
+        .projects { padding: 80px 0; }
+        
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover { transform: translateY(-5px); }
+
+        .project-img {
+            height: 180px;
+            background: linear-gradient(45deg, #1e1e2f, #2d2d44);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: rgba(255,255,255,0.1);
+        }
+
+        .project-content { padding: 25px; flex-grow: 1; }
+        
+        .tag {
+            display: inline-block;
+            background: rgba(0, 240, 255, 0.1);
+            color: var(--accent);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .project-title { font-size: 1.2rem; margin-bottom: 10px; font-weight: 700; }
+        .project-desc { font-size: 0.9rem; color: var(--text-muted); }
+
+        /* --- 8. TESTIMONIALS (NEW) --- */
+        .testimonials { padding: 80px 0; }
+
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .review-card { padding: 30px; }
+
+        .stars { color: #fbbf24; margin-bottom: 15px; font-size: 1.1rem; }
+        
+        .review-text {
+            font-size: 1rem;
+            color: #cbd5e1;
+            font-style: italic;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .reviewer {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .reviewer-info h4 { font-size: 0.9rem; margin-bottom: 2px; }
+        .reviewer-info span { font-size: 0.8rem; color: var(--text-muted); }
+
+        /* --- 9. PRICING --- */
+        .pricing { padding: 80px 0; }
+        
+        .pricing-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .price-card {
+            flex: 1;
+            min-width: 300px;
+            max-width: 400px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .price-card.featured {
+            background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(168, 85, 247, 0.1));
+            border: 1px solid var(--primary);
+            box-shadow: 0 0 30px rgba(168, 85, 247, 0.15);
+        }
+
+        .plan-price { font-size: 3.5rem; font-weight: 700; margin: 15px 0; color: white; }
+        .plan-price span { font-size: 1rem; color: var(--text-muted); font-weight: 400; }
+        .feature-list { list-style: none; margin: 30px 0; flex-grow: 1; }
+        .feature-list li { margin-bottom: 12px; color: #cbd5e1; display: flex; align-items: center; gap: 10px; }
+        .feature-list li::before { content: '✓'; color: var(--accent); }
+
+        /* --- 10. FAQ SECTION (NEW) --- */
+        .faq { padding: 80px 0; }
+        
+        .faq-container { max-width: 800px; margin: 0 auto; }
+
+        .faq-item { margin-bottom: 15px; overflow: hidden; }
+
+        .faq-question {
+            padding: 20px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: background 0.3s;
+        }
+
+        .faq-question:hover { background: rgba(255,255,255,0.05); }
+
+        .faq-toggle { font-size: 1.5rem; transition: transform 0.3s; color: var(--accent); }
+        .faq-item.active .faq-toggle { transform: rotate(45deg); color: var(--primary); }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            padding: 0 25px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+        
+        .faq-item.active .faq-answer { padding-bottom: 25px; }
+
+        /* --- 11. FORM & FOOTER --- */
+        .register-section { padding: 100px 0; }
+        .form-container { width: 100%; max-width: 600px; padding: 50px; margin: 0 auto; }
+        .input-group { margin-bottom: 20px; }
+        .input-group label { display: block; font-size: 0.8rem; margin-bottom: 8px; color: var(--text-muted); margin-left: 10px; }
+        .styled-input { width: 100%; padding: 15px 20px; background: rgba(0,0,0,0.3); border: 1px solid var(--glass-border); border-radius: 12px; color: white; outline: none; }
+        .styled-input:focus { border-color: var(--accent); box-shadow: 0 0 10px rgba(0, 240, 255, 0.2); }
+        
+        footer { border-top: 1px solid rgba(255,255,255,0.05); padding: 40px 0; text-align: center; color: var(--text-muted); font-size: 0.9rem; }
+
+        /* --- 12. RESPONSIVE QUERIES --- */
+        @media(max-width: 992px) {
+            .hero-content h1 { font-size: 4rem; }
+            nav { width: 95%; padding: 10px 20px; }
+            .holo-card { height: 200px; width: 100%; }
+        }
+
+        @media(max-width: 768px) {
+            .nav-links { display: none; } /* Mobile Menu Hidden for simplicity */
+            .logo { font-size: 1.2rem; }
+            .hero-content h1 { font-size: 2.8rem; }
+            .hero-content p { font-size: 1rem; padding: 0 10px; }
+            
+            /* Stack everything on mobile */
+            .pricing-wrapper, .features-grid, .project-grid, .review-grid { 
+                grid-template-columns: 1fr;
+            }
+            
+            .form-container { padding: 30px 20px; }
+            .section-header h2 { font-size: 2rem; }
+            
+            /* Card tweaks for mobile */
+            .holo-card { transform: none; margin-top: 30px; height: 150px; }
+            .holo-card:hover { transform: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-light">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <nav class="glass-panel">
+        <a href="#" class="logo">AI<span>.SUMMIT</span></a>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#pricing">Passes</a>
+            <a href="#faq">FAQ</a>
+        </div>
+        <a href="#register" class="btn btn-glow" style="padding: 8px 20px; font-size: 0.9rem;">Join Now</a>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span style="color: var(--accent); font-weight: 600; letter-spacing: 2px; text-transform: uppercase; font-size: 0.9rem; display: block; margin-bottom: 20px;">Oct 25-26, 2025 • Tech City</span>
+                <h1>BUILD THE <br><span class="text-gradient">INTELLIGENCE</span></h1>
+                <p>A 2-day immersive workshop on Neural Networks, Large Language Models, and deploying AI into production.</p>
+                <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                    <a href="#pricing" class="btn btn-gradient">Get Access</a>
+                    <a href="#projects" class="btn glass-panel" style="border: 1px solid rgba(255,255,255,0.2);">See Projects</a>
+                </div>
+            </div>
+
+            <div class="holo-card-container">
+                <div class="holo-card glass-panel">
+                    <div class="graph-line">
+                        <svg class="graph-path" viewBox="0 0 500 100" preserveAspectRatio="none">
+                            <path d="M0,100 C150,100 100,20 250,50 S400,0 500,80" fill="none" stroke="url(#lineGradient)" />
+                            <defs>
+                                <linearGradient id="lineGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" style="stop-color:#7c3aed;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#00f0ff;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div style="position: absolute; top: 20px; left: 30px; font-family: monospace; color: var(--accent); font-size: 0.8rem;">
+                        > MODEL_STATUS: ACTIVE<br>
+                        > GPU: NVIDIA H100 (Connected)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why This Workshop?</h2>
+                <p>We don't teach theory. We build systems.</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-box glass-panel">
+                    <span class="f-icon">🧠</span>
+                    <h3>Deep Learning</h3>
+                    <p>Build your own neural networks from scratch using PyTorch. Understand the math without the headache.</p>
+                </div>
+                <div class="feature-box glass-panel">
+                    <span class="f-icon">⚡</span>
+                    <h3>GPU Acceleration</h3>
+                    <p>Get access to our cloud clusters. Train models in minutes, not days. Learn CUDA basics.</p>
+                </div>
+                <div class="feature-box glass-panel">
+                    <span class="f-icon">🤖</span>
+                    <h3>LLM Fine-Tuning</h3>
+                    <p>Learn how to fine-tune Llama and Mistral models on your own custom datasets securely.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="projects">
+        <div class="container">
+            <div class="section-header">
+                <h2>What You Will Build</h2>
+                <p>Three production-ready projects in 48 hours.</p>
+            </div>
+
+            <div class="project-grid">
+                <div class="project-card glass-panel">
+                    <div class="project-img">📄</div>
+                    <div class="project-content">
+                        <span class="tag">NLP & RAG</span>
+                        <h3 class="project-title">Legal Doc Analyzer</h3>
+                        <p class="project-desc">An AI agent that reads PDFs and answers legal questions using RAG architecture.</p>
+                    </div>
+                </div>
+                <div class="project-card glass-panel">
+                    <div class="project-img">📈</div>
+                    <div class="project-content">
+                        <span class="tag">Predictive ML</span>
+                        <h3 class="project-title">Crypto Forecaster</h3>
+                        <p class="project-desc">A time-series model predicting market trends using LSTM neural networks.</p>
+                    </div>
+                </div>
+                <div class="project-card glass-panel">
+                    <div class="project-img">👁️</div>
+                    <div class="project-content">
+                        <span class="tag">Computer Vision</span>
+                        <h3 class="project-title">Safety Monitor</h3>
+                        <p class="project-desc">Real-time object detection system for identifying safety gear violations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews" class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>Alumni Reviews</h2>
+                <p>Rated 4.9/5 by over 500+ past attendees.</p>
+            </div>
+
+            <div class="review-grid">
+                <div class="review-card glass-panel">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"I walked in knowing basic Python and left with a deployed LLM app. The pace is intense but incredibly rewarding."</p>
+                    <div class="reviewer">
+                        <div class="avatar">SJ</div>
+                        <div class="reviewer-info">
+                            <h4>Sarah Jenkins</h4>
+                            <span>Data Analyst @ Google</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card glass-panel">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Finally, a workshop that skips the boring slides and gets straight to the coding. The mentorship was top notch."</p>
+                    <div class="reviewer">
+                        <div class="avatar">MK</div>
+                        <div class="reviewer-info">
+                            <h4>Mike K.</h4>
+                            <span>Startup Founder</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card glass-panel">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Worth every penny. The networking alone was valuable, but the projects we built are actually in my portfolio now."</p>
+                    <div class="reviewer">
+                        <div class="avatar">AL</div>
+                        <div class="reviewer-info">
+                            <h4>Anita Lee</h4>
+                            <span>CS Student</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2>Secure Your Seat</h2>
+                <p>Invest in your career. Prices increase next week.</p>
+            </div>
+
+            <div class="pricing-wrapper">
+                <div class="price-card glass-panel">
+                    <div style="font-size: 1.1rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px;">Student Pass</div>
+                    <div class="plan-price">$49 <span>/seat</span></div>
+                    <ul class="feature-list">
+                        <li>2 Days of Live Workshop</li>
+                        <li>Source Code Access</li>
+                        <li>Digital Certificate</li>
+                        <li>Community Discord</li>
+                    </ul>
+                    <a href="#register" class="btn glass-panel" style="text-align: center; border: 1px solid rgba(255,255,255,0.2);">Select Student</a>
+                </div>
+
+                <div class="price-card featured glass-panel">
+                    <div style="position: absolute; top: -12px; right: 20px; background: var(--accent); color: black; padding: 4px 12px; border-radius: 12px; font-size: 0.7rem; font-weight: bold;">RECOMMENDED</div>
+                    <div style="font-size: 1.1rem; color: var(--accent); text-transform: uppercase; letter-spacing: 2px;">Pro Access</div>
+                    <div class="plan-price">$99 <span>/seat</span></div>
+                    <ul class="feature-list">
+                        <li>Everything in Student</li>
+                        <li>1-on-1 Code Review</li>
+                        <li>Deployment Assistance</li>
+                        <li>Lunch & Swag Kit included</li>
+                    </ul>
+                    <a href="#register" class="btn btn-gradient" style="text-align: center;">Select Pro</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="faq">
+        <div class="container faq-container">
+            <div class="section-header">
+                <h2>Frequently Asked Questions</h2>
+            </div>
+
+            <div class="faq-list">
+                <div class="faq-item glass-panel">
+                    <div class="faq-question">
+                        Do I need a strong math background?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Not necessarily. We focus on the "Intuition-first" approach. If you know basic algebra, you will be fine. We handle the complex calculus using libraries like PyTorch.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item glass-panel">
+                    <div class="faq-question">
+                        Is Python required?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes. You should be comfortable with basic Python syntax (lists, dictionaries, loops). We will teach the specific AI libraries from scratch.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item glass-panel">
+                    <div class="faq-question">
+                        Will I get a recording of the sessions?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! All sessions are recorded in HD and provided to all attendees (Student and Pro) for lifetime access.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item glass-panel">
+                    <div class="faq-question">
+                        What is the refund policy?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We offer a full refund if you cancel at least 7 days before the event starts. After that, we can move your seat to the next cohort.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="register" class="register-section">
+        <div class="container">
+            <div class="form-container glass-panel">
+                <div class="section-header" style="margin-bottom: 30px;">
+                    <h2>Join the Waitlist</h2>
+                </div>
+                <form id="workshopForm">
+                    <div class="input-group">
+                        <label>Full Name</label>
+                        <input type="text" class="styled-input" placeholder="Elon Musk" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Email Address</label>
+                        <input type="email" class="styled-input" placeholder="elon@spacex.com" required>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="input-group">
+                            <label>Pass Type</label>
+                            <select class="styled-input">
+                                <option style="color: black;">Student</option>
+                                <option style="color: black;">Pro Access</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Phone</label>
+                            <input type="tel" class="styled-input" placeholder="+1 000 0000" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-gradient" style="width: 100%; margin-top: 20px;">Complete Registration</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 AI Summit Series. Built for Builders.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Form Handling
+        document.getElementById('workshopForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button');
+            const originalText = btn.innerText;
+            
+            btn.innerText = "Processing...";
+            btn.style.opacity = "0.7";
+            
+            setTimeout(() => {
+                alert("Registration Successful! Welcome to the future.");
+                this.reset();
+                btn.innerText = "Success";
+                btn.style.background = "#00ff88"; // Green success
+                
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.style.background = ""; // Reset to gradient
+                    btn.style.opacity = "1";
+                }, 3000);
+            }, 1500);
+        });
+
+        // FAQ Handling
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                // Close other items
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                        otherItem.querySelector('.faq-answer').style.maxHeight = null;
+                        otherItem.querySelector('.faq-toggle').innerText = '+';
+                    }
+                });
+
+                // Toggle current itemjj
+                item.classList.toggle('active');
+                const answer = item.querySelector('.faq-answer');
+                const toggle = item.querySelector('.faq-toggle');
+
+                if (item.classList.contains('active')) {
+                    answer.style.maxHeight = answer.scrollHeight + "px";
+                    toggle.innerText = '-';
+                } else {
+                    answer.style.maxHeight = null;
+                    toggle.innerText = '+';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

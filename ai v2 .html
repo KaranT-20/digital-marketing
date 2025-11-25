@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI & ML Summit 2025 | Redefine Future</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- 1. VARIABLES & RESET --- */
+        :root {
+            --bg-color: #030014;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --primary: #a855f7; /* Purple */
+            --accent: #00f0ff;  /* Cyan */
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            --gradient-main: linear-gradient(135deg, #a855f7 0%, #00f0ff 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- 2. ADVANCED BACKGROUNDS --- */
+        .ambient-light {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            overflow: hidden; z-index: -2;
+        }
+
+        .cyber-grid {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(168, 85, 247, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(168, 85, 247, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+            transform: perspective(500px) rotateX(60deg) translateY(-100px) scale(2);
+            animation: gridMove 20s linear infinite;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.3;
+        }
+        .orb-1 { width: 400px; height: 400px; background: #7c3aed; top: -10%; left: -10%; }
+        .orb-2 { width: 300px; height: 300px; background: #06b6d4; bottom: 10%; right: -5%; }
+
+        @keyframes gridMove {
+            0% { transform: perspective(500px) rotateX(60deg) translateY(0) scale(2); }
+            100% { transform: perspective(500px) rotateX(60deg) translateY(40px) scale(2); }
+        }
+
+        /* --- 3. UTILITIES & ANIMATIONS --- */
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn {
+            padding: 12px 30px; border-radius: 50px; text-decoration: none;
+            font-weight: 600; transition: all 0.3s ease; display: inline-block;
+            cursor: pointer; border: none;
+        }
+
+        .btn-gradient {
+            background: var(--gradient-main);
+            color: white; z-index: 1; position: relative; overflow: hidden;
+        }
+        .btn-gradient:hover { transform: translateY(-3px); box-shadow: 0 0 20px rgba(168, 85, 247, 0.5); }
+
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 2.5rem; margin-bottom: 10px; }
+        .section-header p { color: var(--text-muted); }
+
+        /* --- 4. NAVBAR --- */
+        nav {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            padding: 15px 0; background: rgba(3, 0, 20, 0.85);
+            backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .nav-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-weight: 800; font-size: 1.5rem; letter-spacing: -1px; color: white; text-decoration: none; }
+        .logo span { color: var(--accent); }
+
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* --- 5. HERO SECTION --- */
+        .hero {
+            min-height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center; padding-top: 80px; position: relative;
+        }
+
+        .hero-content h1 { font-size: 5rem; line-height: 1.1; margin-bottom: 20px; font-weight: 800; }
+        
+        #typewriter {
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p { font-size: 1.2rem; color: var(--text-muted); max-width: 600px; margin: 0 auto 30px auto; }
+
+        /* Info Bar (Moved below buttons) */
+        .info-bar {
+            margin-top: 40px;
+            display: inline-flex;
+            gap: 30px;
+            background: rgba(255,255,255,0.05);
+            padding: 15px 30px;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-main);
+            font-size: 0.95rem;
+            align-items: center;
+        }
+        .info-bar i { color: var(--accent); margin-right: 8px; }
+
+        /* --- 6. REDESIGNED COMPARISON SECTION --- */
+        .comparison { padding: 80px 0; }
+        
+        .vs-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .vs-card {
+            padding: 40px;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+
+        /* Left Card (Others) */
+        .vs-card.others {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-muted);
+        }
+        .vs-card.others h3 { color: #64748b; margin-bottom: 20px; font-size: 1.5rem; }
+        .vs-card.others li { text-decoration: line-through; opacity: 0.6; }
+
+        /* Right Card (Us) */
+        .vs-card.us {
+            background: rgba(168, 85, 247, 0.05);
+            border: 1px solid var(--accent);
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.1);
+            transform: scale(1.05);
+            position: relative;
+        }
+        .vs-card.us h3 {
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px; font-size: 1.8rem;
+        }
+
+        .vs-list { list-style: none; text-align: left; }
+        .vs-list li {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex; align-items: center; gap: 10px;
+        }
+        .vs-list li:last-child { border-bottom: none; }
+        
+        .check-icon { color: var(--accent); font-size: 1.2rem; }
+        .cross-icon { color: #64748b; font-size: 1.2rem; }
+
+        /* --- 7. FORM SECTION (UPDATED) --- */
+        .register-section { padding: 100px 0; position: relative; }
+        
+        .form-wrapper {
+            max-width: 500px;
+            margin: 0 auto;
+            background: rgba(10, 10, 20, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .form-header { text-align: center; margin-bottom: 30px; }
+        .form-header h3 { font-size: 1.8rem; margin-bottom: 5px; }
+        
+        .input-group { margin-bottom: 20px; }
+        .input-group label { display: block; font-size: 0.9rem; margin-bottom: 8px; color: var(--text-muted); margin-left: 5px; }
+        
+        .styled-input {
+            width: 100%;
+            padding: 16px;
+            background: rgba(0,0,0,0.4);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+        }
+        .styled-input:focus { border-color: var(--accent); background: rgba(0, 240, 255, 0.05); }
+
+        /* Social Connect inside Form */
+        .form-socials {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+        .form-socials p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 15px; }
+        
+        .social-icons { display: flex; justify-content: center; gap: 15px; }
+        
+        .s-icon {
+            width: 40px; height: 40px; border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 1.1rem; text-decoration: none;
+            transition: 0.3s;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .s-icon:hover { background: var(--primary); transform: translateY(-3px); border-color: var(--primary); }
+
+        /* --- RESPONSIVE --- */
+        @media(max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-content h1 { font-size: 3rem; }
+            .info-bar { flex-direction: column; gap: 10px; border-radius: 20px; margin-top: 30px; }
+            .vs-container { grid-template-columns: 1fr; }
+            .vs-card.us { transform: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-light">
+        <div class="cyber-grid"></div>
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+
+    <nav>
+        <div class="container nav-content">
+            <a href="#" class="logo">AI<span>.SUMMIT</span></a>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#compare">Why Us</a>
+                <a href="#register">Register</a>
+            </div>
+            <a href="#register" class="btn btn-gradient" style="padding: 8px 20px; font-size: 0.9rem;">Join Now</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content reveal">
+                <h1>BUILD THE <br><span id="typewriter">INTELLIGENCE</span></h1>
+                
+                <p>A 2-day immersive workshop on Neural Networks, Large Language Models, and deploying AI into production.</p>
+                
+                <div style="display: flex; gap: 15px; justify-content: center; margin-bottom: 10px;">
+                    <a href="#register" class="btn btn-gradient">Get Access</a>
+                    <a href="#compare" class="btn glass-panel" style="border: 1px solid rgba(255,255,255,0.2);">Learn More</a>
+                </div>
+
+                <div class="info-bar reveal">
+                    <span><i class="far fa-calendar-alt"></i> Oct 25-26, 2025</span>
+                    <span><i class="far fa-clock"></i> 09:00 AM - 05:00 PM</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Tech City Innovation Hub</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="compare" class="comparison">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>The Difference</h2>
+                <p>Why professionals choose our summit.</p>
+            </div>
+
+            <div class="vs-container reveal">
+                <div class="vs-card others">
+                    <h3>Online Courses</h3>
+                    <ul class="vs-list">
+                        <li><i class="fas fa-times cross-icon"></i> Pre-recorded videos</li>
+                        <li><i class="fas fa-times cross-icon"></i> Runs on your laptop CPU</li>
+                        <li><i class="fas fa-times cross-icon"></i> No direct mentorship</li>
+                        <li><i class="fas fa-times cross-icon"></i> Theory focused</li>
+                        <li><i class="fas fa-times cross-icon"></i> Isolated learning</li>
+                    </ul>
+                </div>
+
+                <div class="vs-card us">
+                    <div style="position: absolute; top: -15px; right: 20px; background: var(--accent); color: #000; padding: 5px 15px; font-weight: bold; font-size: 0.8rem; border-radius: 20px;">WINNER</div>
+                    <h3>AI Summit 2025</h3>
+                    <ul class="vs-list">
+                        <li><i class="fas fa-check check-icon"></i> <strong>Live</strong> Code-along Sessions</li>
+                        <li><i class="fas fa-check check-icon"></i> Free <strong>Cloud GPU</strong> Access</li>
+                        <li><i class="fas fa-check check-icon"></i> <strong>1-on-1</strong> Expert Review</li>
+                        <li><i class="fas fa-check check-icon"></i> <strong>Production</strong> Deployment</li>
+                        <li><i class="fas fa-check check-icon"></i> Networking & <strong>Swag</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="register" class="register-section">
+        <div class="container">
+            <div class="form-wrapper reveal">
+                <div class="form-header">
+                    <div class="logo" style="margin-bottom: 10px;">AI<span>.SUMMIT</span></div>
+                    <h3>Secure Your Spot</h3>
+                </div>
+
+                <form id="bookingForm">
+                    <div class="input-group">
+                        <label>Full Name</label>
+                        <input type="text" class="styled-input" placeholder="e.g. Sarah Connor" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Email Address</label>
+                        <input type="email" class="styled-input" placeholder="sarah@skynet.com" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Phone Number</label>
+                        <input type="tel" class="styled-input" placeholder="+1 234 567 890" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Job Title / Role</label>
+                        <input type="text" class="styled-input" placeholder="e.g. Software Engineer">
+                    </div>
+
+                    <button type="submit" class="btn btn-gradient" style="width: 100%; margin-top: 10px; font-size: 1.1rem;">
+                        Confirm Registration
+                    </button>
+                </form>
+
+                <div class="form-socials">
+                    <p>Stay connected for updates:</p>
+                    <div class="social-icons">
+                        <a href="#" class="s-icon" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="s-icon" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="s-icon" title="Twitter/X"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="s-icon" title="GitHub"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 40px 0; border-top: 1px solid rgba(255,255,255,0.05); color: var(--text-muted);">
+        <p>&copy; 2025 AI Summit Series. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Scroll Reveal
+        window.addEventListener('scroll', () => {
+            document.querySelectorAll('.reveal').forEach(el => {
+                if(el.getBoundingClientRect().top < window.innerHeight - 100) el.classList.add('active');
+            });
+        });
+
+        // Typewriter (No Cursor)
+        const words = ["INTELLIGENCE", "INNOVATION", "TECHNOLOGY"];
+        let i = 0;
+        function type() {
+            const word = words[i].split("");
+            const loop = () => {
+                if(word.length > 0) {
+                    document.getElementById('typewriter').innerHTML += word.shift();
+                    setTimeout(loop, 100);
+                } else {
+                    setTimeout(() => {
+                        document.getElementById('typewriter').innerHTML = "";
+                        i = (i + 1) % words.length;
+                        type();
+                    }, 2000);
+                }
+            };
+            loop();
+        }
+        type();
+
+        // Form Alejjrt
+        document.getElementById('bookingForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert("Registration Received! Check your email for details.");
+        });
+    </script>
+</body>
+</html>
