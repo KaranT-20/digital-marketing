@@ -1,808 +1,911 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI & ML Summit 2025 | Redefine Future</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <title>Aura Digital | Creative Intelligence</title>
+    <meta name="description" content="Aura Digital blends data-driven strategy with immersive design to scale modern brands.">
     
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            bg: '#0B0C15',
+                            card: '#121421',
+                            border: 'rgba(255,255,255,0.08)',
+                            purple: '#a855f7',
+                            cyan: '#22d3ee',
+                            indigo: '#6366f1'
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 10s infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-slow': 'float 10s ease-in-out infinite',
+                        'float-fast': 'float 5s ease-in-out infinite',
+                        'fade-up': 'fadeUp 0.8s ease-out forwards',
+                        'spin-slow': 'spin 8s linear infinite',
+                        'shine': 'shine 6s linear infinite',
+                        'bounce-custom': 'bounceCustom 1s infinite',
+                        'cursor-blink': 'blink 1s step-end infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        shine: {
+                            '0%': { backgroundPosition: '200% center' },
+                            '100%': { backgroundPosition: '-200% center' },
+                        },
+                        bounceCustom: {
+                            '0%, 100%': { transform: 'translateY(-25%)', animationTimingFunction: 'cubic-bezier(0.8, 0, 1, 1)' },
+                            '50%': { transform: 'translateY(0)', animationTimingFunction: 'cubic-bezier(0, 0, 0.2, 1)' },
+                        },
+                        blink: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
     <style>
-        /* --- 1. VARIABLES & RESET --- */
-        :root {
-            --bg-color: #030014;
-            --glass-bg: rgba(255, 255, 255, 0.03);
-            --glass-border: rgba(255, 255, 255, 0.1);
-            --primary: #a855f7; /* Purple */
-            --accent: #00f0ff;  /* Cyan */
-            --text-main: #ffffff;
-            --text-muted: #94a3b8;
-            --gradient-main: linear-gradient(135deg, #a855f7 0%, #00f0ff 100%);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Outfit', sans-serif;
-            scroll-behavior: smooth;
-        }
-
         body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
+            background-color: #0B0C15;
+            color: #e2e8f0;
             overflow-x: hidden;
-            position: relative;
+            /* Default cursor restored */
         }
 
-        /* --- 2. AMBIENT BACKGROUND (Glowing Orbs) --- */
-        .ambient-light {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            z-index: -1;
+        /* Tech Grid Background */
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
         }
 
-        .orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(80px);
-            opacity: 0.4;
-            animation: float 10s infinite alternate ease-in-out;
-        }
-
-        .orb-1 { width: 400px; height: 400px; background: #7c3aed; top: -50px; left: -100px; }
-        .orb-2 { width: 300px; height: 300px; background: #06b6d4; bottom: 10%; right: -50px; animation-delay: -5s; }
-        .orb-3 { width: 200px; height: 200px; background: #ec4899; top: 40%; left: 40%; opacity: 0.2; animation-duration: 15s; }
-
-        @keyframes float {
-            0% { transform: translate(0, 0); }
-            100% { transform: translate(30px, 50px); }
-        }
-
-        /* --- 3. UTILITIES & COMPONENTS --- */
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        .glass-panel {
-            background: var(--glass-bg);
+        /* Premium Glass Effect */
+        .glass {
+            background: rgba(18, 20, 33, 0.7);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border: 1px solid var(--glass-border);
-            border-radius: 20px;
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.08);
         }
 
-        .btn {
-            padding: 12px 30px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            display: inline-block;
-            cursor: pointer;
-            border: none;
+        .glass-card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.0) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        .btn-glow {
-            background: var(--text-main);
-            color: black;
-            box-shadow: 0 0 15px rgba(255,255,255,0.3);
-        }
-        
-        .btn-glow:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 25px rgba(255,255,255,0.5);
+        .glass-card:hover {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+            border-color: rgba(168, 85, 247, 0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -5px rgba(0, 0, 0, 0.3);
         }
 
-        .btn-gradient {
-            background: var(--gradient-main);
-            color: white;
-            position: relative;
-            z-index: 1;
-            overflow: hidden;
+        /* 3D Tilt Effect for Form */
+        .tilt-card {
+            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), border-color 0.3s, background 0.3s;
+            transform-style: preserve-3d;
         }
-
-        .btn-gradient::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(135deg, #00f0ff 0%, #a855f7 100%);
-            z-index: -1;
-            transition: opacity 0.3s ease;
-            opacity: 0;
-        }
-
-        .btn-gradient:hover::before { opacity: 1; }
-        .btn-gradient:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(168, 85, 247, 0.4); }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 60px;
-        }
-
-        .section-header h2 {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-        }
-
-        .section-header p {
-            color: var(--text-muted);
-        }
-
-        /* --- 4. NAVBAR --- */
-        nav {
-            position: fixed;
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 90%;
-            max-width: 1000px;
-            z-index: 100;
-            padding: 15px 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-weight: 800;
-            font-size: 1.5rem;
-            letter-spacing: -1px;
-            color: white;
-            text-decoration: none;
-        }
-        
-        .logo span { color: var(--accent); }
-
-        .nav-links {
-            display: flex;
-            gap: 30px;
-        }
-
-        .nav-links a {
-            color: rgba(255,255,255,0.7);
-            text-decoration: none;
-            font-size: 0.9rem;
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover { color: white; text-shadow: 0 0 10px rgba(255,255,255,0.5); }
-
-        /* --- 5. HERO SECTION --- */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding-top: 100px; /* Account for Nav */
-            padding-bottom: 50px;
-            position: relative;
-        }
-
-        .hero-content h1 {
-            font-size: 5rem;
-            line-height: 1;
-            margin-bottom: 20px;
-            font-weight: 800;
+        .tilt-card:hover {
+            transform: perspective(1000px) rotateX(5deg) translateY(-10px);
+            border-color: rgba(168, 85, 247, 0.4);
+            box-shadow: 0 30px 50px -12px rgba(0, 0, 0, 0.5);
         }
 
         .text-gradient {
-            background: var(--gradient-main);
+            background: linear-gradient(135deg, #22d3ee 0%, #a855f7 50%, #ec4899 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
-        .hero-content p {
-            font-size: 1.2rem;
-            color: var(--text-muted);
-            max-width: 600px;
-            margin: 0 auto 40px auto;
-        }
-
-        /* Holographic Card Effect */
-        .holo-card-container {
-            margin-top: 60px;
-            perspective: 1000px;
-        }
-
-        .holo-card {
-            width: 800px;
-            max-width: 100%;
-            height: 250px; 
-            margin: 0 auto;
-            background: linear-gradient(180deg, rgba(20,20,30,0.8) 0%, rgba(10,10,20,0.95) 100%);
-            border: 1px solid rgba(0, 240, 255, 0.2);
-            border-radius: 12px;
-            transform: rotateX(10deg) scale(0.95);
-            transition: transform 0.5s ease;
-            position: relative;
-            box-shadow: 0 30px 60px -10px rgba(0,0,0,0.8);
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .holo-card:hover { transform: rotateX(0deg) scale(1); }
-
-        /* Fake animated graph */
-        .graph-line {
-            width: 90%;
-            height: 100px;
-            position: relative;
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
         }
         
-        .graph-path {
-            width: 100%;
-            height: 100%;
-            stroke: var(--accent);
-            stroke-width: 2;
-            fill: none;
-            filter: drop-shadow(0 0 5px var(--accent));
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
         }
 
-        /* --- 6. FEATURES (Grid) --- */
-        .features { padding: 80px 0; }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-        }
-
-        .feature-box {
-            padding: 40px;
-            transition: transform 0.3s ease, border-color 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .feature-box:hover {
-            transform: translateY(-10px);
-            border-color: rgba(168, 85, 247, 0.5);
-        }
-        
-        .f-icon { font-size: 2.5rem; margin-bottom: 20px; display: block; }
-        .feature-box h3 { margin-bottom: 10px; font-size: 1.3rem; }
-        .feature-box p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; }
-
-        /* --- 7. PROJECT SHOWCASE (NEW) --- */
-        .projects { padding: 80px 0; }
-        
-        .project-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-
-        .project-card {
-            overflow: hidden;
-            transition: transform 0.3s ease;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .project-card:hover { transform: translateY(-5px); }
-
-        .project-img {
-            height: 180px;
-            background: linear-gradient(45deg, #1e1e2f, #2d2d44);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3rem;
-            color: rgba(255,255,255,0.1);
-        }
-
-        .project-content { padding: 25px; flex-grow: 1; }
-        
-        .tag {
+        /* Typewriter Cursor (Restored) */
+        .typewriter-cursor::after {
+            content: '';
             display: inline-block;
-            background: rgba(0, 240, 255, 0.1);
-            color: var(--accent);
-            padding: 4px 10px;
-            border-radius: 12px;
-            font-size: 0.75rem;
-            margin-bottom: 15px;
-            font-weight: 600;
+            width: 2px;
+            height: 1em;
+            background-color: #a855f7;
+            margin-left: 4px;
+            vertical-align: bottom;
+            animation: cursor-blink 1s step-end infinite;
         }
 
-        .project-title { font-size: 1.2rem; margin-bottom: 10px; font-weight: 700; }
-        .project-desc { font-size: 0.9rem; color: var(--text-muted); }
-
-        /* --- 8. TESTIMONIALS (NEW) --- */
-        .testimonials { padding: 80px 0; }
-
-        .review-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
+        /* Form Inputs */
+        .input-field {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            color: white;
         }
 
-        .review-card { padding: 30px; }
-
-        .stars { color: #fbbf24; margin-bottom: 15px; font-size: 1.1rem; }
-        
-        .review-text {
-            font-size: 1rem;
-            color: #cbd5e1;
-            font-style: italic;
-            margin-bottom: 20px;
-            line-height: 1.6;
+        /* Custom Select Styling */
+        select.input-field {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23a855f7' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 1rem center;
+            background-repeat: no-repeat;
+            background-size: 1.5em 1.5em;
+            padding-right: 2.5rem;
         }
 
-        .reviewer {
-            display: flex;
-            align-items: center;
-            gap: 15px;
+        select.input-field option {
+            background-color: #121421;
+            color: white;
+            padding: 12px;
         }
 
-        .avatar {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 0.9rem;
+        .input-field:focus {
+            outline: none;
+            border-color: #a855f7;
+            background: rgba(168, 85, 247, 0.05);
+            box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.1);
         }
 
-        .reviewer-info h4 { font-size: 0.9rem; margin-bottom: 2px; }
-        .reviewer-info span { font-size: 0.8rem; color: var(--text-muted); }
-
-        /* --- 9. PRICING --- */
-        .pricing { padding: 80px 0; }
-        
-        .pricing-wrapper {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 30px;
+        /* FAQ Detail Styles */
+        details summary::-webkit-details-marker {
+            display: none;
+        }
+        details > summary {
+            list-style: none;
+        }
+        details[open] summary ~ * {
+            animation: fade-up 0.3s ease-in-out;
+        }
+        details > summary i {
+            transition: transform 0.3s ease;
+        }
+        details[open] > summary i {
+            transform: rotate(180deg);
         }
 
-        .price-card {
-            flex: 1;
-            min-width: 300px;
-            max-width: 400px;
-            padding: 40px;
-            display: flex;
-            flex-direction: column;
-            position: relative;
-        }
-
-        .price-card.featured {
-            background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(168, 85, 247, 0.1));
-            border: 1px solid var(--primary);
-            box-shadow: 0 0 30px rgba(168, 85, 247, 0.15);
-        }
-
-        .plan-price { font-size: 3.5rem; font-weight: 700; margin: 15px 0; color: white; }
-        .plan-price span { font-size: 1rem; color: var(--text-muted); font-weight: 400; }
-        .feature-list { list-style: none; margin: 30px 0; flex-grow: 1; }
-        .feature-list li { margin-bottom: 12px; color: #cbd5e1; display: flex; align-items: center; gap: 10px; }
-        .feature-list li::before { content: '✓'; color: var(--accent); }
-
-        /* --- 10. FAQ SECTION (NEW) --- */
-        .faq { padding: 80px 0; }
-        
-        .faq-container { max-width: 800px; margin: 0 auto; }
-
-        .faq-item { margin-bottom: 15px; overflow: hidden; }
-
-        .faq-question {
-            padding: 20px 25px;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-weight: 600;
-            font-size: 1.1rem;
-            transition: background 0.3s;
-        }
-
-        .faq-question:hover { background: rgba(255,255,255,0.05); }
-
-        .faq-toggle { font-size: 1.5rem; transition: transform 0.3s; color: var(--accent); }
-        .faq-item.active .faq-toggle { transform: rotate(45deg); color: var(--primary); }
-
-        .faq-answer {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s ease-out;
-            padding: 0 25px;
-            color: var(--text-muted);
-            line-height: 1.6;
-        }
-        
-        .faq-item.active .faq-answer { padding-bottom: 25px; }
-
-        /* --- 11. FORM & FOOTER --- */
-        .register-section { padding: 100px 0; }
-        .form-container { width: 100%; max-width: 600px; padding: 50px; margin: 0 auto; }
-        .input-group { margin-bottom: 20px; }
-        .input-group label { display: block; font-size: 0.8rem; margin-bottom: 8px; color: var(--text-muted); margin-left: 10px; }
-        .styled-input { width: 100%; padding: 15px 20px; background: rgba(0,0,0,0.3); border: 1px solid var(--glass-border); border-radius: 12px; color: white; outline: none; }
-        .styled-input:focus { border-color: var(--accent); box-shadow: 0 0 10px rgba(0, 240, 255, 0.2); }
-        
-        footer { border-top: 1px solid rgba(255,255,255,0.05); padding: 40px 0; text-align: center; color: var(--text-muted); font-size: 0.9rem; }
-
-        /* --- 12. RESPONSIVE QUERIES --- */
-        @media(max-width: 992px) {
-            .hero-content h1 { font-size: 4rem; }
-            nav { width: 95%; padding: 10px 20px; }
-            .holo-card { height: 200px; width: 100%; }
-        }
-
-        @media(max-width: 768px) {
-            .nav-links { display: none; } /* Mobile Menu Hidden for simplicity */
-            .logo { font-size: 1.2rem; }
-            .hero-content h1 { font-size: 2.8rem; }
-            .hero-content p { font-size: 1rem; padding: 0 10px; }
-            
-            /* Stack everything on mobile */
-            .pricing-wrapper, .features-grid, .project-grid, .review-grid { 
-                grid-template-columns: 1fr;
-            }
-            
-            .form-container { padding: 30px 20px; }
-            .section-header h2 { font-size: 2rem; }
-            
-            /* Card tweaks for mobile */
-            .holo-card { transform: none; margin-top: 30px; height: 150px; }
-            .holo-card:hover { transform: none; }
-        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0B0C15; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #a855f7; }
     </style>
 </head>
-<body>
+<body class="antialiased selection:bg-brand-purple selection:text-white">
 
-    <div class="ambient-light">
-        <div class="orb orb-1"></div>
-        <div class="orb orb-2"></div>
-        <div class="orb orb-3"></div>
+    <!-- Grid Background Overlay (z-[-1]) -->
+    <div class="fixed inset-0 z-[-1] pointer-events-none bg-grid opacity-30"></div>
+
+    <!-- Starfield Canvas (z-[-2]) -->
+    <canvas id="starfield" class="fixed inset-0 z-[-2] pointer-events-none w-full h-full"></canvas>
+
+    <!-- Ambient Background Blobs (z-[-3]) -->
+    <div class="fixed inset-0 z-[-3] overflow-hidden pointer-events-none">
+        <div class="absolute -top-[10%] -left-[10%] w-[800px] h-[800px] bg-brand-purple/15 rounded-full blur-[120px] mix-blend-screen animate-blob"></div>
+        <div class="absolute top-[20%] -right-[10%] w-[600px] h-[600px] bg-brand-cyan/15 rounded-full blur-[120px] mix-blend-screen animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-[10%] left-[20%] w-[600px] h-[600px] bg-brand-indigo/10 rounded-full blur-[100px] mix-blend-screen"></div>
     </div>
 
-    <nav class="glass-panel">
-        <a href="#" class="logo">AI<span>.SUMMIT</span></a>
-        <div class="nav-links">
-            <a href="#about">About</a>
-            <a href="#projects">Projects</a>
-            <a href="#reviews">Reviews</a>
-            <a href="#pricing">Passes</a>
-            <a href="#faq">FAQ</a>
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 glass" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo with Bouncing Dot -->
+                <a href="#" class="font-display font-bold text-3xl tracking-tighter text-white hover:text-gray-200 transition-colors flex items-end">
+                    AURA<span class="text-brand-purple animate-bounce-custom inline-block ml-0.5">.</span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#home" class="text-sm font-medium text-gray-400 hover:text-white transition-colors">Home</a>
+                    <a href="#services" class="text-sm font-medium text-gray-400 hover:text-white transition-colors">Services</a>
+                    <a href="#reviews" class="text-sm font-medium text-gray-400 hover:text-white transition-colors">Reviews</a>
+                    <a href="#contact" class="px-5 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 text-white text-sm font-bold rounded-full transition-all backdrop-blur-md">
+                        Start Project <i class="fas fa-arrow-right ml-2 text-brand-purple text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Mobile Button -->
+                <div class="md:hidden">
+                    <a href="#contact" class="px-5 py-2.5 bg-brand-purple text-white text-sm font-bold rounded-full hover:bg-brand-purple/90 transition-all shadow-lg shadow-brand-purple/20">
+                        Let's Talk
+                    </a>
+                </div>
+            </div>
         </div>
-        <a href="#register" class="btn btn-glow" style="padding: 8px 20px; font-size: 0.9rem;">Join Now</a>
     </nav>
 
-    <section class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <span style="color: var(--accent); font-weight: 600; letter-spacing: 2px; text-transform: uppercase; font-size: 0.9rem; display: block; margin-bottom: 20px;">Oct 25-26, 2025 • Tech City</span>
-                <h1>BUILD THE <br><span class="text-gradient">INTELLIGENCE</span></h1>
-                <p>A 2-day immersive workshop on Neural Networks, Large Language Models, and deploying AI into production.</p>
-                <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
-                    <a href="#pricing" class="btn btn-gradient">Get Access</a>
-                    <a href="#projects" class="btn glass-panel" style="border: 1px solid rgba(255,255,255,0.2);">See Projects</a>
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-6xl mx-auto"> 
+                
+                <div class="inline-flex items-center px-4 py-1.5 rounded-full border border-brand-purple/30 bg-brand-purple/10 text-brand-purple text-xs font-bold tracking-wide uppercase mb-8 reveal">
+                    <span class="relative flex h-2 w-2 mr-2">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-purple opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-purple"></span>
+                    </span>
+                    Now accepting new clients
                 </div>
-            </div>
+                
+                <!-- Hero Title with Typewriter Effect -->
+                <h1 class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-display font-bold tracking-tight mb-8 reveal leading-[1.1] min-h-[3.3em] sm:min-h-[2.2em]">
+                    We Scale Brands With <br class="hidden md:block"/>
+                    <span class="text-gradient typewriter-cursor" id="dynamic-text">Digital Intelligence</span>
+                </h1>
+                
+                <p class="text-lg sm:text-xl text-gray-400 mb-10 max-w-2xl mx-auto leading-relaxed reveal delay-100">
+                    Aura blends data-driven strategy with immersive design to turn passive visitors into loyal brand evangelists.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row justify-center gap-4 reveal delay-200">
+                    <a href="#contact" class="px-8 py-4 bg-white text-black font-bold rounded-full hover:bg-gray-200 transition-all transform hover:scale-105 shadow-lg shadow-white/10 text-lg">
+                        Get a Proposal
+                    </a>
+                    <a href="#services" class="px-8 py-4 bg-white/5 border border-white/10 text-white font-bold rounded-full hover:bg-white/10 transition-all text-lg">
+                        Explore Services
+                    </a>
+                </div>
 
-            <div class="holo-card-container">
-                <div class="holo-card glass-panel">
-                    <div class="graph-line">
-                        <svg class="graph-path" viewBox="0 0 500 100" preserveAspectRatio="none">
-                            <path d="M0,100 C150,100 100,20 250,50 S400,0 500,80" fill="none" stroke="url(#lineGradient)" />
-                            <defs>
-                                <linearGradient id="lineGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                                    <stop offset="0%" style="stop-color:#7c3aed;stop-opacity:1" />
-                                    <stop offset="100%" style="stop-color:#00f0ff;stop-opacity:1" />
-                                </linearGradient>
-                            </defs>
-                        </svg>
+                <!-- Stats Section -->
+                <div class="mt-20 border-t border-white/10 pt-10 reveal delay-300">
+                    
+                    <!-- Pill Highlight -->
+                    <div class="flex justify-center mb-12">
+                        <div class="inline-flex items-center gap-4 px-6 py-3 rounded-full bg-white/5 border border-white/10 backdrop-blur-md hover:border-brand-purple/30 transition-all cursor-default shadow-2xl shadow-brand-purple/5 hover:shadow-brand-purple/10 group">
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-brand-purple to-brand-indigo flex items-center justify-center text-white text-xs font-bold shadow-lg flex-shrink-0">
+                                <i class="fas fa-quote-left"></i>
+                            </div>
+                            <div class="flex flex-col text-left">
+                                <span class="text-sm font-medium text-white group-hover:text-brand-cyan transition-colors">"ROI Increased by 200% in 90 days."</span>
+                                <span class="text-[10px] text-gray-400 uppercase tracking-widest">Marketing Director, TechFlow</span>
+                            </div>
+                        </div>
                     </div>
-                    <div style="position: absolute; top: 20px; left: 30px; font-family: monospace; color: var(--accent); font-size: 0.8rem;">
-                        > MODEL_STATUS: ACTIVE<br>
-                        > GPU: NVIDIA H100 (Connected)
+
+                    <!-- Stats Grid -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                        <!-- Stat 1 -->
+                        <div class="text-center group p-4 rounded-2xl hover:bg-white/5 transition-all duration-300">
+                            <div class="w-12 h-12 mx-auto bg-brand-purple/10 rounded-full flex items-center justify-center text-brand-purple mb-4 group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(168,85,247,0.15)]">
+                                <i class="fas fa-rocket text-lg"></i>
+                            </div>
+                            <p class="text-3xl md:text-4xl font-display font-bold text-white mb-1">500+</p>
+                            <p class="text-gray-400 text-xs font-bold uppercase tracking-widest">Projects</p>
+                            <p class="text-gray-600 text-[10px] mt-1">Across 15+ Industries</p>
+                        </div>
+
+                        <!-- Stat 2 -->
+                        <div class="text-center group p-4 rounded-2xl hover:bg-white/5 transition-all duration-300">
+                            <div class="w-12 h-12 mx-auto bg-brand-cyan/10 rounded-full flex items-center justify-center text-brand-cyan mb-4 group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(34,211,238,0.15)]">
+                                <i class="fas fa-users text-lg"></i>
+                            </div>
+                            <p class="text-3xl md:text-4xl font-display font-bold text-white mb-1">98%</p>
+                            <p class="text-gray-400 text-xs font-bold uppercase tracking-widest">Retention</p>
+                            <p class="text-gray-600 text-[10px] mt-1">Long-term Partners</p>
+                        </div>
+
+                        <!-- Stat 3 -->
+                        <div class="text-center group p-4 rounded-2xl hover:bg-white/5 transition-all duration-300">
+                            <div class="w-12 h-12 mx-auto bg-brand-indigo/10 rounded-full flex items-center justify-center text-brand-indigo mb-4 group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(99,102,241,0.15)]">
+                                <i class="fas fa-chart-line text-lg"></i>
+                            </div>
+                            <p class="text-3xl md:text-4xl font-display font-bold text-white mb-1">10x</p>
+                            <p class="text-gray-400 text-xs font-bold uppercase tracking-widest">ROI Avg</p>
+                            <p class="text-gray-600 text-[10px] mt-1">On Paid Campaigns</p>
+                        </div>
+
+                        <!-- Stat 4 -->
+                        <div class="text-center group p-4 rounded-2xl hover:bg-white/5 transition-all duration-300">
+                            <div class="w-12 h-12 mx-auto bg-pink-500/10 rounded-full flex items-center justify-center text-pink-500 mb-4 group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(236,72,153,0.15)]">
+                                <i class="fas fa-globe text-lg"></i>
+                            </div>
+                            <p class="text-3xl md:text-4xl font-display font-bold text-white mb-1">$100M+</p>
+                            <p class="text-gray-400 text-xs font-bold uppercase tracking-widest">Revenue</p>
+                            <p class="text-gray-600 text-[10px] mt-1">Generated for Clients</p>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="about" class="features">
-        <div class="container">
-            <div class="section-header">
-                <h2>Why This Workshop?</h2>
-                <p>We don't teach theory. We build systems.</p>
+    <!-- Services Section -->
+    <section id="services" class="py-24 relative bg-brand-card/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-brand-purple font-bold tracking-widest uppercase text-xs mb-3">Our Expertise</h2>
+                <h3 class="text-3xl md:text-4xl font-display font-bold text-white">Comprehensive Digital Solutions</h3>
             </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="glass-card p-8 rounded-2xl reveal group">
+                    <div class="w-12 h-12 bg-brand-cyan/10 rounded-lg flex items-center justify-center mb-6 text-brand-cyan group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-search text-xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">SEO Optimization</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Dominate search results with our technical SEO and content clusters. We drive organic traffic that actually converts.
+                    </p>
+                    <a href="#contact" class="text-sm font-bold text-gray-300 group-hover:text-brand-cyan transition-colors flex items-center gap-2">
+                        Get Started <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-card p-8 rounded-2xl reveal transition-delay-100 group">
+                    <div class="w-12 h-12 bg-brand-purple/10 rounded-lg flex items-center justify-center mb-6 text-brand-purple group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-bullhorn text-xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Social Media</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Turn followers into fans. We manage communities and create viral-ready content for TikTok, IG, and LinkedIn.
+                    </p>
+                    <a href="#contact" class="text-sm font-bold text-gray-300 group-hover:text-brand-purple transition-colors flex items-center gap-2">
+                        Get Started <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-card p-8 rounded-2xl reveal transition-delay-200 group">
+                    <div class="w-12 h-12 bg-pink-500/10 rounded-lg flex items-center justify-center mb-6 text-pink-500 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-laptop-code text-xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Web Development</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Blazing fast, accessible, and stunning websites built on modern stacks like React, Next.js, and Tailwind.
+                    </p>
+                    <a href="#contact" class="text-sm font-bold text-gray-300 group-hover:text-pink-500 transition-colors flex items-center gap-2">
+                        Get Started <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+                
+                <!-- Card 4 -->
+                 <div class="glass-card p-8 rounded-2xl reveal group">
+                    <div class="w-12 h-12 bg-orange-500/10 rounded-lg flex items-center justify-center mb-6 text-orange-500 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-chart-line text-xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">PPC & Paid Ads</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Maximize ROAS instantly. High-converting campaigns across Google and Meta that capture ready-to-buy leads.
+                    </p>
+                    <a href="#contact" class="text-sm font-bold text-gray-300 group-hover:text-orange-500 transition-colors flex items-center gap-2">
+                        Get Started <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="glass-card p-8 rounded-2xl reveal transition-delay-100 group">
+                    <div class="w-12 h-12 bg-green-500/10 rounded-lg flex items-center justify-center mb-6 text-green-500 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-envelope text-xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Email Marketing</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                         Nurture leads on autopilot. Personalized flows and newsletters that people actually want to read.
+                    </p>
+                    <a href="#contact" class="text-sm font-bold text-gray-300 group-hover:text-green-500 transition-colors flex items-center gap-2">
+                        Get Started <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="glass-card p-8 rounded-2xl reveal transition-delay-200 group">
+                    <div class="w-12 h-12 bg-blue-500/10 rounded-lg flex items-center justify-center mb-6 text-blue-500 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-paint-brush text-xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Brand Identity</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Logos, voice, and visuals that stick. We build cohesive brand systems that stand out in crowded markets.
+                    </p>
+                    <a href="#contact" class="text-sm font-bold text-gray-300 group-hover:text-blue-500 transition-colors flex items-center gap-2">
+                        Get Started <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Reviews Section -->
+    <section id="reviews" class="relative py-24 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-brand-cyan font-bold tracking-widest uppercase text-xs mb-3">Client Voices</h2>
+                <h3 class="text-3xl md:text-4xl font-display font-bold text-white">Trusted by Visionaries</h3>
+            </div>
+
+            <!-- Floating Container (Increased Height) -->
+            <div class="relative h-[800px] w-full">
+                
+                <!-- Review 1 (Top Left) -->
+                <div class="absolute top-[5%] left-[5%] md:left-[8%] max-w-xs glass-card p-6 rounded-xl opacity-60 hover:opacity-100 hover:scale-110 hover:z-50 transition-all duration-300 animate-float cursor-pointer group">
+                    <p class="text-gray-300 text-sm italic mb-4">"Aura transformed our digital presence. Traffic up 300% in 3 months."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-brand-purple to-brand-cyan"></div>
+                        <div>
+                            <a href="https://github.com" target="_blank" class="text-white text-sm font-bold hover:text-brand-cyan transition-colors">Alex Rivera</a>
+                            <p class="text-[10px] text-gray-500">CTO, FinTech Co</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 (Mid Right) -->
+                <div class="absolute top-[35%] right-[5%] md:right-[12%] max-w-xs glass-card p-6 rounded-xl opacity-60 hover:opacity-100 hover:scale-110 hover:z-50 transition-all duration-300 animate-float-slow cursor-pointer group">
+                    <p class="text-gray-300 text-sm italic mb-4">"The best ROI we've seen from any agency. Their strategy is gold."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-brand-indigo to-pink-500"></div>
+                        <div>
+                            <a href="https://github.com" target="_blank" class="text-white text-sm font-bold hover:text-brand-purple transition-colors">Sarah Chen</a>
+                            <p class="text-[10px] text-gray-500">Founder, StyleUp</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 (Bottom Left) -->
+                <div class="absolute bottom-[15%] left-[5%] md:left-[15%] max-w-xs glass-card p-6 rounded-xl opacity-60 hover:opacity-100 hover:scale-110 hover:z-50 transition-all duration-300 animate-float-fast cursor-pointer group">
+                    <p class="text-gray-300 text-sm italic mb-4">"Incredible design team. They truly understood our brand voice."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-green-400 to-brand-cyan"></div>
+                        <div>
+                            <a href="https://github.com" target="_blank" class="text-white text-sm font-bold hover:text-green-400 transition-colors">Mike Ross</a>
+                            <p class="text-[10px] text-gray-500">CMO, EcoGlobal</p>
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- Review 4 (Top Center-Right - Hidden on small mobile) -->
+                 <div class="hidden md:block absolute top-[10%] right-[25%] max-w-xs glass-card p-6 rounded-xl opacity-50 hover:opacity-100 hover:scale-110 hover:z-50 transition-all duration-300 animate-float cursor-pointer group">
+                    <p class="text-gray-300 text-sm italic mb-4">"Seamless execution from start to finish. Highly recommended."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-yellow-400 to-orange-500"></div>
+                        <div>
+                            <a href="https://github.com" target="_blank" class="text-white text-sm font-bold hover:text-orange-400 transition-colors">Jessica Lee</a>
+                            <p class="text-[10px] text-gray-500">VP Product, SoftSol</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 5 (Center Left - New) -->
+                <div class="absolute top-[45%] left-[5%] md:left-[5%] max-w-xs glass-card p-6 rounded-xl opacity-50 hover:opacity-100 hover:scale-110 hover:z-50 transition-all duration-300 animate-float cursor-pointer group">
+                    <p class="text-gray-300 text-sm italic mb-4">"They didn't just build a site, they built a legacy. Outstanding."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600"></div>
+                        <div>
+                            <a href="https://github.com" target="_blank" class="text-white text-sm font-bold hover:text-blue-400 transition-colors">Liam Carter</a>
+                            <p class="text-[10px] text-gray-500">Director, Nexus</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 6 (Bottom Right - New) -->
+                <div class="absolute bottom-[10%] right-[5%] md:right-[10%] max-w-xs glass-card p-6 rounded-xl opacity-60 hover:opacity-100 hover:scale-110 hover:z-50 transition-all duration-300 animate-float-slow cursor-pointer group">
+                    <p class="text-gray-300 text-sm italic mb-4">"Fast execution, zero bloat. The perfect dev partner."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-red-500 to-brand-purple"></div>
+                        <div>
+                            <a href="https://github.com" target="_blank" class="text-white text-sm font-bold hover:text-red-400 transition-colors">Daniel K.</a>
+                            <p class="text-[10px] text-gray-500">Founder, BlockChain X</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 7 (Top Center - New) -->
+                <div class="hidden md:block absolute top-[5%] left-[40%] max-w-xs glass-card p-6 rounded-xl opacity-50 hover:opacity-100 hover:scale-110 hover:z-50 transition-all duration-300 animate-float-fast cursor-pointer group">
+                    <p class="text-gray-300 text-sm italic mb-4">"The animation work is world-class. Simply stunning visuals."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-teal-400 to-emerald-500"></div>
+                        <div>
+                            <a href="https://github.com" target="_blank" class="text-white text-sm font-bold hover:text-teal-400 transition-colors">Sophie Moore</a>
+                            <p class="text-[10px] text-gray-500">Head of AI, NeuralNet</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 8 (Center Right - New) -->
+                <div class="hidden md:block absolute bottom-[35%] right-[30%] max-w-xs glass-card p-6 rounded-xl opacity-50 hover:opacity-100 hover:scale-110 hover:z-50 transition-all duration-300 animate-float cursor-pointer group">
+                    <p class="text-gray-300 text-sm italic mb-4">"Leads increased by 150% in the first month. Pure magic."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-fuchsia-500 to-rose-500"></div>
+                        <div>
+                            <a href="https://github.com" target="_blank" class="text-white text-sm font-bold hover:text-fuchsia-400 transition-colors">Olivia Wright</a>
+                            <p class="text-[10px] text-gray-500">CMO, SolarEdge</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-24 relative bg-brand-card/30">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-brand-indigo font-bold tracking-widest uppercase text-xs mb-3">FAQ</h2>
+                <h3 class="text-3xl md:text-4xl font-display font-bold text-white">Common Queries</h3>
+            </div>
+
+            <div class="space-y-4 reveal">
+                <!-- FAQ 1 -->
+                <details class="group glass-card rounded-xl overflow-hidden cursor-pointer">
+                    <summary class="flex justify-between items-center p-6 text-white font-medium">
+                        <span>What industries do you specialize in?</span>
+                        <span class="transition-transform group-open:rotate-180">
+                            <i class="fas fa-chevron-down text-brand-purple"></i>
+                        </span>
+                    </summary>
+                    <div class="px-6 pb-6 text-gray-400 text-sm leading-relaxed">
+                        We work across various sectors including FinTech, SaaS, E-commerce, and HealthTech. Our data-driven approach is adaptable to any industry looking for growth.
+                    </div>
+                </details>
+
+                <!-- FAQ 2 -->
+                <details class="group glass-card rounded-xl overflow-hidden cursor-pointer">
+                    <summary class="flex justify-between items-center p-6 text-white font-medium">
+                        <span>Do you offer custom packages?</span>
+                        <span class="transition-transform group-open:rotate-180">
+                            <i class="fas fa-chevron-down text-brand-purple"></i>
+                        </span>
+                    </summary>
+                    <div class="px-6 pb-6 text-gray-400 text-sm leading-relaxed">
+                        Absolutely. Every brand is unique. We start with an audit to understand your needs and build a tailored strategy that fits your budget and goals.
+                    </div>
+                </details>
+
+                <!-- FAQ 3 -->
+                <details class="group glass-card rounded-xl overflow-hidden cursor-pointer">
+                    <summary class="flex justify-between items-center p-6 text-white font-medium">
+                        <span>How long does it take to see results?</span>
+                        <span class="transition-transform group-open:rotate-180">
+                            <i class="fas fa-chevron-down text-brand-purple"></i>
+                        </span>
+                    </summary>
+                    <div class="px-6 pb-6 text-gray-400 text-sm leading-relaxed">
+                        For paid ads, results can be immediate. SEO and content strategies typically take 3-6 months to show significant organic growth. We provide monthly reports to track progress.
+                    </div>
+                </details>
+
+                <!-- FAQ 4 -->
+                <details class="group glass-card rounded-xl overflow-hidden cursor-pointer">
+                    <summary class="flex justify-between items-center p-6 text-white font-medium">
+                        <span>What is your pricing model?</span>
+                        <span class="transition-transform group-open:rotate-180">
+                            <i class="fas fa-chevron-down text-brand-purple"></i>
+                        </span>
+                    </summary>
+                    <div class="px-6 pb-6 text-gray-400 text-sm leading-relaxed">
+                        We offer both retainer-based models for ongoing partnerships and project-based pricing for specific campaigns or website builds. Contact us for a quote.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section (Centered Layout) -->
+    <section id="contact" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
-            <div class="features-grid">
-                <div class="feature-box glass-panel">
-                    <span class="f-icon">🧠</span>
-                    <h3>Deep Learning</h3>
-                    <p>Build your own neural networks from scratch using PyTorch. Understand the math without the headache.</p>
-                </div>
-                <div class="feature-box glass-panel">
-                    <span class="f-icon">⚡</span>
-                    <h3>GPU Acceleration</h3>
-                    <p>Get access to our cloud clusters. Train models in minutes, not days. Learn CUDA basics.</p>
-                </div>
-                <div class="feature-box glass-panel">
-                    <span class="f-icon">🤖</span>
-                    <h3>LLM Fine-Tuning</h3>
-                    <p>Learn how to fine-tune Llama and Mistral models on your own custom datasets securely.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+            <!-- Centered Header & Info -->
+            <div class="max-w-3xl mx-auto text-center mb-12 reveal">
+                <h2 class="text-4xl md:text-5xl font-display font-bold text-white mb-6 leading-tight">
+                    Ready to <span class="text-gradient">Scale Up?</span>
+                </h2>
+                <p class="text-gray-400 text-lg mb-10 leading-relaxed">
+                    Tell us about your goals. Whether you need a complete digital overhaul or a targeted campaign, we're here to help you win.
+                </p>
 
-    <section id="projects" class="projects">
-        <div class="container">
-            <div class="section-header">
-                <h2>What You Will Build</h2>
-                <p>Three production-ready projects in 48 hours.</p>
-            </div>
-
-            <div class="project-grid">
-                <div class="project-card glass-panel">
-                    <div class="project-img">📄</div>
-                    <div class="project-content">
-                        <span class="tag">NLP & RAG</span>
-                        <h3 class="project-title">Legal Doc Analyzer</h3>
-                        <p class="project-desc">An AI agent that reads PDFs and answers legal questions using RAG architecture.</p>
+                <!-- Contact Badges (Row) -->
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-6 mb-8">
+                    <div class="flex items-center gap-3 group px-5 py-2 rounded-full bg-white/5 border border-white/10 hover:border-brand-purple/50 transition-all">
+                        <i class="fas fa-envelope text-brand-purple"></i>
+                        <span class="text-white font-medium text-sm">hello@auradigital.com</span>
                     </div>
-                </div>
-                <div class="project-card glass-panel">
-                    <div class="project-img">📈</div>
-                    <div class="project-content">
-                        <span class="tag">Predictive ML</span>
-                        <h3 class="project-title">Crypto Forecaster</h3>
-                        <p class="project-desc">A time-series model predicting market trends using LSTM neural networks.</p>
-                    </div>
-                </div>
-                <div class="project-card glass-panel">
-                    <div class="project-img">👁️</div>
-                    <div class="project-content">
-                        <span class="tag">Computer Vision</span>
-                        <h3 class="project-title">Safety Monitor</h3>
-                        <p class="project-desc">Real-time object detection system for identifying safety gear violations.</p>
+                    <div class="flex items-center gap-3 group px-5 py-2 rounded-full bg-white/5 border border-white/10 hover:border-brand-cyan/50 transition-all">
+                        <i class="fas fa-phone text-brand-cyan"></i>
+                        <span class="text-white font-medium text-sm">+1 (555) 091-2345</span>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <section id="reviews" class="testimonials">
-        <div class="container">
-            <div class="section-header">
-                <h2>Alumni Reviews</h2>
-                <p>Rated 4.9/5 by over 500+ past attendees.</p>
-            </div>
-
-            <div class="review-grid">
-                <div class="review-card glass-panel">
-                    <div class="stars">★★★★★</div>
-                    <p class="review-text">"I walked in knowing basic Python and left with a deployed LLM app. The pace is intense but incredibly rewarding."</p>
-                    <div class="reviewer">
-                        <div class="avatar">SJ</div>
-                        <div class="reviewer-info">
-                            <h4>Sarah Jenkins</h4>
-                            <span>Data Analyst @ Google</span>
+            <!-- Centered Form -->
+            <div class="max-w-2xl mx-auto glass-card tilt-card p-8 md:p-10 rounded-3xl border border-white/10 shadow-2xl reveal">
+                <form id="leadForm" class="space-y-5">
+                    <!-- 2x2 Grid for Name/Email/Phone/Interest -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold text-gray-400 uppercase tracking-wider">Name</label>
+                            <input type="text" required class="w-full rounded-lg px-4 py-3 text-white input-field" placeholder="John Doe">
                         </div>
-                    </div>
-                </div>
-                <div class="review-card glass-panel">
-                    <div class="stars">★★★★★</div>
-                    <p class="review-text">"Finally, a workshop that skips the boring slides and gets straight to the coding. The mentorship was top notch."</p>
-                    <div class="reviewer">
-                        <div class="avatar">MK</div>
-                        <div class="reviewer-info">
-                            <h4>Mike K.</h4>
-                            <span>Startup Founder</span>
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold text-gray-400 uppercase tracking-wider">Email</label>
+                            <input type="email" required class="w-full rounded-lg px-4 py-3 text-white input-field" placeholder="john@company.com">
                         </div>
-                    </div>
-                </div>
-                <div class="review-card glass-panel">
-                    <div class="stars">★★★★★</div>
-                    <p class="review-text">"Worth every penny. The networking alone was valuable, but the projects we built are actually in my portfolio now."</p>
-                    <div class="reviewer">
-                        <div class="avatar">AL</div>
-                        <div class="reviewer-info">
-                            <h4>Anita Lee</h4>
-                            <span>CS Student</span>
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold text-gray-400 uppercase tracking-wider">Phone Number</label>
+                            <input type="tel" required class="w-full rounded-lg px-4 py-3 text-white input-field" placeholder="+1 (555) 000-0000">
                         </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="pricing" class="pricing">
-        <div class="container">
-            <div class="section-header">
-                <h2>Secure Your Seat</h2>
-                <p>Invest in your career. Prices increase next week.</p>
-            </div>
-
-            <div class="pricing-wrapper">
-                <div class="price-card glass-panel">
-                    <div style="font-size: 1.1rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px;">Student Pass</div>
-                    <div class="plan-price">$49 <span>/seat</span></div>
-                    <ul class="feature-list">
-                        <li>2 Days of Live Workshop</li>
-                        <li>Source Code Access</li>
-                        <li>Digital Certificate</li>
-                        <li>Community Discord</li>
-                    </ul>
-                    <a href="#register" class="btn glass-panel" style="text-align: center; border: 1px solid rgba(255,255,255,0.2);">Select Student</a>
-                </div>
-
-                <div class="price-card featured glass-panel">
-                    <div style="position: absolute; top: -12px; right: 20px; background: var(--accent); color: black; padding: 4px 12px; border-radius: 12px; font-size: 0.7rem; font-weight: bold;">RECOMMENDED</div>
-                    <div style="font-size: 1.1rem; color: var(--accent); text-transform: uppercase; letter-spacing: 2px;">Pro Access</div>
-                    <div class="plan-price">$99 <span>/seat</span></div>
-                    <ul class="feature-list">
-                        <li>Everything in Student</li>
-                        <li>1-on-1 Code Review</li>
-                        <li>Deployment Assistance</li>
-                        <li>Lunch & Swag Kit included</li>
-                    </ul>
-                    <a href="#register" class="btn btn-gradient" style="text-align: center;">Select Pro</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="faq" class="faq">
-        <div class="container faq-container">
-            <div class="section-header">
-                <h2>Frequently Asked Questions</h2>
-            </div>
-
-            <div class="faq-list">
-                <div class="faq-item glass-panel">
-                    <div class="faq-question">
-                        Do I need a strong math background?
-                        <span class="faq-toggle">+</span>
-                    </div>
-                    <div class="faq-answer">
-                        <p>Not necessarily. We focus on the "Intuition-first" approach. If you know basic algebra, you will be fine. We handle the complex calculus using libraries like PyTorch.</p>
-                    </div>
-                </div>
-
-                <div class="faq-item glass-panel">
-                    <div class="faq-question">
-                        Is Python required?
-                        <span class="faq-toggle">+</span>
-                    </div>
-                    <div class="faq-answer">
-                        <p>Yes. You should be comfortable with basic Python syntax (lists, dictionaries, loops). We will teach the specific AI libraries from scratch.</p>
-                    </div>
-                </div>
-
-                <div class="faq-item glass-panel">
-                    <div class="faq-question">
-                        Will I get a recording of the sessions?
-                        <span class="faq-toggle">+</span>
-                    </div>
-                    <div class="faq-answer">
-                        <p>Yes! All sessions are recorded in HD and provided to all attendees (Student and Pro) for lifetime access.</p>
-                    </div>
-                </div>
-
-                <div class="faq-item glass-panel">
-                    <div class="faq-question">
-                        What is the refund policy?
-                        <span class="faq-toggle">+</span>
-                    </div>
-                    <div class="faq-answer">
-                        <p>We offer a full refund if you cancel at least 7 days before the event starts. After that, we can move your seat to the next cohort.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="register" class="register-section">
-        <div class="container">
-            <div class="form-container glass-panel">
-                <div class="section-header" style="margin-bottom: 30px;">
-                    <h2>Join the Waitlist</h2>
-                </div>
-                <form id="workshopForm">
-                    <div class="input-group">
-                        <label>Full Name</label>
-                        <input type="text" class="styled-input" placeholder="Elon Musk" required>
-                    </div>
-                    <div class="input-group">
-                        <label>Email Address</label>
-                        <input type="email" class="styled-input" placeholder="elon@spacex.com" required>
-                    </div>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-                        <div class="input-group">
-                            <label>Pass Type</label>
-                            <select class="styled-input">
-                                <option style="color: black;">Student</option>
-                                <option style="color: black;">Pro Access</option>
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold text-gray-400 uppercase tracking-wider">Interest</label>
+                            <select class="w-full rounded-lg px-4 py-3 text-white input-field bg-brand-bg">
+                                <option>SEO & Traffic</option>
+                                <option>Web Development</option>
+                                <option>Paid Ads (PPC)</option>
+                                <option>Social Media</option>
+                                <option>Brand Identity</option>
                             </select>
                         </div>
-                        <div class="input-group">
-                            <label>Phone</label>
-                            <input type="tel" class="styled-input" placeholder="+1 000 0000" required>
-                        </div>
                     </div>
-                    <button type="submit" class="btn btn-gradient" style="width: 100%; margin-top: 20px;">Complete Registration</button>
+
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-gray-400 uppercase tracking-wider">Project Details</label>
+                        <textarea rows="4" required class="w-full rounded-lg px-4 py-3 text-white input-field" placeholder="Tell us about your goals..."></textarea>
+                    </div>
+
+                    <button type="submit" id="submitBtn" class="w-full py-4 bg-gradient-to-r from-brand-purple to-brand-indigo text-white font-bold rounded-lg shadow-lg shadow-brand-purple/20 hover:opacity-90 transition-all transform hover:-translate-y-1">
+                        Send Message
+                    </button>
                 </form>
+
+                <!-- Success State -->
+                <div id="successMessage" class="hidden text-center py-12">
+                    <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg shadow-green-500/30">
+                        <i class="fas fa-check text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-2">Message Received!</h3>
+                    <p class="text-gray-400 text-sm">We'll analyze your request and get back to you shortly.</p>
+                    <button id="resetForm" class="mt-6 text-brand-purple hover:text-white text-sm font-bold underline decoration-2 underline-offset-4">Send another</button>
+                </div>
             </div>
         </div>
     </section>
 
-    <footer>
-        <div class="container">
-            <p>&copy; 2025 AI Summit Series. Built for Builders.</p>
+    <!-- Footer -->
+    <footer class="border-t border-white/10 bg-[#0B0C15] pt-10 pb-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col items-center text-center mb-8">
+                <a href="#" class="font-display font-bold text-2xl tracking-tighter text-white mb-3 block">
+                    AURA<span class="text-brand-purple animate-bounce-custom inline-block">.</span>
+                </a>
+                <p class="text-gray-500 text-xs leading-relaxed mb-4 max-w-md">
+                    Data-driven digital marketing strategies for brands that refuse to blend in.
+                </p>
+                <div class="flex gap-4 justify-center">
+                    <a href="#" class="w-8 h-8 rounded bg-white/5 flex items-center justify-center text-gray-400 hover:bg-brand-purple hover:text-white transition-colors"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="w-8 h-8 rounded bg-white/5 flex items-center justify-center text-gray-400 hover:bg-brand-purple hover:text-white transition-colors"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="w-8 h-8 rounded bg-white/5 flex items-center justify-center text-gray-400 hover:bg-brand-purple hover:text-white transition-colors"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 pt-6 flex flex-col items-center text-[10px] text-gray-600 gap-3">
+                <p>&copy; 2025 Aura Digital Agency. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-white">Privacy</a>
+                    <a href="#" class="hover:text-white">Terms</a>
+                </div>
+            </div>
         </div>
     </footer>
 
+    <!-- Interactions -->
     <script>
-        // Form Handling
-        document.getElementById('workshopForm').addEventListener('submit', function(e) {
+        // Typewriter Logic
+        const textElement = document.getElementById('dynamic-text');
+        const phrases = ["Digital Intelligence", "Creative Strategy", "Growth Marketing", "Viral Content"];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        let typeSpeed = 100;
+
+        function typeWriter() {
+            const currentPhrase = phrases[phraseIndex];
+            
+            if (isDeleting) {
+                textElement.textContent = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+                typeSpeed = 50; // Faster deleting
+            } else {
+                textElement.textContent = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+                typeSpeed = 100; // Normal typing
+            }
+
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                isDeleting = true;
+                typeSpeed = 2000; // Pause at end
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                typeSpeed = 500; // Pause before next word
+            }
+
+            setTimeout(typeWriter, typeSpeed);
+        }
+
+        // Start Typewriter on Load
+        document.addEventListener('DOMContentLoaded', typeWriter);
+
+        // Smooth Anchor Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Form Logic
+        const form = document.getElementById('leadForm');
+        const successMessage = document.getElementById('successMessage');
+        const submitBtn = document.getElementById('submitBtn');
+        const resetBtn = document.getElementById('resetForm');
+
+        form.addEventListener('submit', (e) => {
             e.preventDefault();
-            const btn = this.querySelector('button');
-            const originalText = btn.innerText;
+            const originalText = submitBtn.innerHTML;
             
-            btn.innerText = "Processing...";
-            btn.style.opacity = "0.7";
-            
+            // Loading State
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Sending...';
+            submitBtn.classList.add('opacity-75');
+
+            // Simulate API
             setTimeout(() => {
-                alert("Registration Successful! Welcome to the future.");
-                this.reset();
-                btn.innerText = "Success";
-                btn.style.background = "#00ff88"; // Green success
-                
-                setTimeout(() => {
-                    btn.innerText = originalText;
-                    btn.style.background = ""; // Reset to gradient
-                    btn.style.opacity = "1";
-                }, 3000);
+                form.style.display = 'none';
+                successMessage.classList.remove('hidden');
+                successMessage.classList.add('animate-fade-up');
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-75');
             }, 1500);
         });
 
-        // FAQ Handling
-        const faqItems = document.querySelectorAll('.faq-item');
+        resetBtn.addEventListener('click', () => {
+            successMessage.classList.add('hidden');
+            successMessage.classList.remove('animate-fade-up');
+            form.style.display = 'block';
+            form.reset();
+        });
 
-        faqItems.forEach(item => {
-            const question = item.querySelector('.faq-question');
-            question.addEventListener('click', () => {
-                // Close other items
-                faqItems.forEach(otherItem => {
-                    if (otherItem !== item) {
-                        otherItem.classList.remove('active');
-                        otherItem.querySelector('.faq-answer').style.maxHeight = null;
-                        otherItem.querySelector('.faq-toggle').innerText = '+';
-                    }
-                });
+        // Scroll Reveals
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
 
-                // Toggle current itemjj
-                item.classList.toggle('active');
-                const answer = item.querySelector('.faq-answer');
-                const toggle = item.querySelector('.faq-toggle');
-
-                if (item.classList.contains('active')) {
-                    answer.style.maxHeight = answer.scrollHeight + "px";
-                    toggle.innerText = '-';
-                } else {
-                    answer.style.maxHeight = null;
-                    toggle.innerText = '+';
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
                 }
             });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Navbar Glass Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-lg', 'bg-[#0B0C15]/90');
+            } else {
+                navbar.classList.remove('shadow-lg', 'bg-[#0B0C15]/90');
+            }
         });
+
+        // Starfield Effect Logic
+        const starCanvas = document.getElementById('starfield');
+        if (starCanvas) {
+            const ctx = starCanvas.getContext('2d');
+            let width, height;
+            
+            // Resize function to keep canvas full screen
+            const setSize = () => {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                starCanvas.width = width;
+                starCanvas.height = height;
+            };
+            window.addEventListener('resize', setSize);
+            setSize();
+
+            // Star Array
+            const stars = [];
+            const numStars = 400; // Number of stars
+
+            // Initialize stars
+            for (let i = 0; i < numStars; i++) {
+                stars.push({
+                    x: Math.random() * width - width / 2,
+                    y: Math.random() * height - height / 2,
+                    z: Math.random() * width // Depth
+                });
+            }
+
+            const animateStars = () => {
+                // Clear canvas each frame
+                ctx.clearRect(0, 0, width, height);
+                
+                // Star Color
+                ctx.fillStyle = "rgba(255, 255, 255, 0.8)";
+
+                stars.forEach(star => {
+                    // Move star closer (decrease z)
+                    star.z -= 2; // Speed factor
+
+                    // Reset star if it passes the screen
+                    if (star.z <= 0) {
+                        star.z = width;
+                        star.x = Math.random() * width - width / 2;
+                        star.y = Math.random() * height - height / 2;
+                    }
+
+                    // Project 3D coordinates to 2D screen
+                    const x = (star.x / star.z) * width + width / 2;
+                    const y = (star.y / star.z) * height + height / 2;
+                    
+                    // Calculate size and opacity based on depth
+                    // Ensure size is not negative
+                    const size = Math.max(0, (1 - star.z / width) * 2.5);
+                    const alpha = Math.max(0, (1 - star.z / width));
+
+                    // Draw star if within bounds and visible
+                    if (x > 0 && x < width && y > 0 && y < height && size > 0) {
+                        ctx.globalAlpha = alpha;
+                        ctx.beginPath();
+                        ctx.arc(x, y, size, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                });
+                requestAnimationFrame(animateStars);
+            };
+            animateStars();
+        }
     </script>
 </body>
 </html>
